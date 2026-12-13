@@ -1,0 +1,40 @@
+@model List<Rental>
+@{
+    ViewData["Title"] = "My Rentals";
+}
+
+<h2>My Rentals</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You have no active rentals at the moment.
+        <a asp-controller="Cars" asp-action="Index">Browse all cars</a>
+    </div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Car</th>
+                <th>Branch</th>
+                <th>Rental Date</th>
+                <th>Days</th>
+                <th>Amount Paid</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rental in Model)
+            {
+                <tr>
+                    <td>@rental.Car!.Brand!.Name @rental.Car.ModelName</td>
+                    <td>@rental.Location!.Name</td>
+                    <td>@rental.RentalDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@rental.Days</td>
+                    <td>@rental.TotalPrice ₺</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
