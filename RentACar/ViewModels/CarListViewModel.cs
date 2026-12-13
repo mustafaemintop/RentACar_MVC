@@ -2,7 +2,7 @@ using RentACar.Models;
 
 namespace RentACar.ViewModels;
 
-// Tüm İlanlar sayfasının taşıyıcı modeli: o sayfanın araçları ve sayfalama bilgisi.
+// Tüm İlanlar sayfasının taşıyıcı modeli o sayfanın araçları ve sayfalama bilgisi
 public class CarListViewModel
 {
     public List<Car> Cars { get; set; } = new();

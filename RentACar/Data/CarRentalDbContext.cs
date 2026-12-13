@@ -3,7 +3,7 @@ using RentACar.Models;
 
 namespace RentACar.Data;
 
-// 2. VERİTABANI (CarRental.db): İlan, marka, yakıt türü, şube, kiralama ve yorum tabloları.
+// 2. VERİTABANI (CarRental.db): İlan, marka, yakıt türü, şube, kiralama ve yorum tabloları
 public class CarRentalDbContext : DbContext
 {
     public CarRentalDbContext(DbContextOptions<CarRentalDbContext> options) : base(options) { }
@@ -21,37 +21,37 @@ public class CarRentalDbContext : DbContext
 
         // --- İlişkiler ve silme davranışları (Fluent API) ---
 
-        // Araç silinince yorumları da otomatik silinir.
+        // Araç silinince yorumları da otomatik silinir
         modelBuilder.Entity<Comment>()
             .HasOne(c => c.Car).WithMany(car => car.Comments)
             .HasForeignKey(c => c.CarId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // Kiralama geçmişi olan araç silinemez (ciro bilgisi kaybolmasın).
+        // Kiralama geçmişi olan araç silinemez (ciro bilgisi kaybolmasın)
         modelBuilder.Entity<Rental>()
             .HasOne(r => r.Car).WithMany(c => c.Rentals)
             .HasForeignKey(r => r.CarId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // Kiralaması olan şube silinemez.
+        // Kiralaması olan şube silinemez
         modelBuilder.Entity<Rental>()
             .HasOne(r => r.Location).WithMany(l => l.Rentals)
             .HasForeignKey(r => r.LocationId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // İlanı olan marka silinemez.
+        // İlanı olan marka silinemez
         modelBuilder.Entity<Car>()
             .HasOne(c => c.Brand).WithMany(b => b.Cars)
             .HasForeignKey(c => c.BrandId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // İlanı olan yakıt türü silinemez.
+        // İlanı olan yakıt türü silinemez
         modelBuilder.Entity<Car>()
             .HasOne(c => c.FuelType).WithMany(f => f.Cars)
             .HasForeignKey(c => c.FuelTypeId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // Aynı isimde iki marka / yakıt türü olamaz.
+        // Aynı isimde iki marka , yakıt türü olamaz
         modelBuilder.Entity<Brand>().HasIndex(b => b.Name).IsUnique();
         modelBuilder.Entity<FuelType>().HasIndex(f => f.Name).IsUnique();
 
@@ -82,8 +82,8 @@ public class CarRentalDbContext : DbContext
             new Location { Id = 3, Name = "Çankaya Şubesi", City = "Ankara" }
         );
 
-        // 12 araç: 10'arlı sayfalamada 2. sayfa görünsün diye.
-        // Id 10'un stoğu 0 (Stokta Yok testi), bazılarının motor gücü boş (Belirtilmedi testi).
+        // 12 araç: 10'arlı sayfalamada 2. sayfa görünsün diye
+        // Id 10'un stoğu 0 (Stokta Yok testi) bazılarının motor gücü boş (Belirtilmedi testi)
         modelBuilder.Entity<Car>().HasData(
             new Car { Id = 1, BrandId = 1, ModelName = "Clio", Year = 2021, Mileage = 38200, DailyPrice = 1250, FuelTypeId = 1, EnginePower = "1.0 TCe 100 HP", StockCount = 4 },
             new Car { Id = 2, BrandId = 2, ModelName = "Egea", Year = 2022, Mileage = 21700, DailyPrice = 1400, FuelTypeId = 2, EnginePower = "1.6 MultiJet 130 HP", StockCount = 3 },

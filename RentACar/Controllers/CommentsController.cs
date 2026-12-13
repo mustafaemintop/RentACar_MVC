@@ -8,7 +8,7 @@ using RentACar.ViewModels;
 
 namespace RentACar.Controllers;
 
-// Yorum ekleme, düzenleme ve silme. [Authorize] sınıfın üstünde: giriş yapmadan hiçbiri çalışmaz.
+// Yorum ekleme düzenleme ve silme [Authorize] sınıfın üstünde: giriş yapmadan hiçbiri çalışmaz
 [Authorize]
 public class CommentsController : Controller
 {
@@ -22,7 +22,7 @@ public class CommentsController : Controller
     }
 
     // POST: /Comments/Create
-    // Yorum sahibi bilgisi formdan değil, giriş yapan kullanıcıdan alınır.
+    // Yorum sahibi bilgisi formdan değil giriş yapan kullanıcıdan alınır
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CommentFormViewModel vm)
@@ -56,7 +56,7 @@ public class CommentsController : Controller
     }
 
     // GET: /Comments/Edit/5
-    // Sadece yorumun sahibi düzenleyebilir (Admin bile başkasının yorumunu değiştiremez).
+    // Sadece yorumun sahibi düzenleyebilir (Admin bile başkasının yorumunu değiştiremez)
     public async Task<IActionResult> Edit(int id)
     {
         var comment = await _context.Comments.FindAsync(id);
@@ -80,7 +80,7 @@ public class CommentsController : Controller
     }
 
     // POST: /Comments/Edit/5
-    // Sahiplik tekrar kontrol edilir, çünkü URL'den başka bir yorumun Id'si gönderilebilir.
+    // Sahiplik tekrar kontrol edilir çünkü URLden başka bir yorumun Idsi gönderilebilir
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, CommentFormViewModel vm)
@@ -101,7 +101,7 @@ public class CommentsController : Controller
             return View(vm);
         }
 
-        // Güvenli güncelleme: sadece içerik ve düzenlenme tarihi değişir.
+        // Güvenli güncelleme: sadece içerik ve düzenlenme tarihi değişir
         comment.Content = vm.Content;
         comment.UpdatedAt = DateTime.Now;
         await _context.SaveChangesAsync();
@@ -111,7 +111,7 @@ public class CommentsController : Controller
     }
 
     // GET: /Comments/Delete/5 (silme onay sayfası)
-    // Yorumun sahibi veya Admin silebilir.
+    // Yorumun sahibi veya Admin silebilir
     public async Task<IActionResult> Delete(int id)
     {
         var comment = await _context.Comments
@@ -131,7 +131,7 @@ public class CommentsController : Controller
     }
 
     // POST: /Comments/Delete/5
-    // Aynı yetki kontrolü tekrar yapılır, sonra yorum silinip ilan detayına dönülür.
+    // Aynı yetki kontrolü tekrar yapılır, sonra yorum silinip ilan detayına dönülür
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)

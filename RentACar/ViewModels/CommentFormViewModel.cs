@@ -2,8 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RentACar.ViewModels;
 
-// Yorum ekleme/düzenleme formunun modeli. Comment entity'si doğrudan bağlanmaz,
-// çünkü UserId gibi alanlar formdan gelmemeli (güvenlik ve ModelState).
+// Yorum ekleme/düzenleme formunun modeli Comment entitysi doğrudan bağlanmaz
+// çünkü UserId gibi alanlar formdan gelmemeli (güvenlik ve ModelState)
 public class CommentFormViewModel
 {
     public int Id { get; set; }

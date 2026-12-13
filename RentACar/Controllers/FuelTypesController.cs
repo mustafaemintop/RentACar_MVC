@@ -6,7 +6,7 @@ using RentACar.Models;
 
 namespace RentACar.Controllers;
 
-// Yakıt türü yönetimi. [Authorize] sınıfın üstünde olduğu için tüm action'lar sadece Admin'e açıktır.
+// Yakıt türü yönetimi [Authorize] sınıfın üstünde olduğu için tüm actionlar sadece Admine açıktır
 [Authorize(Roles = "Admin")]
 public class FuelTypesController : Controller
 {
@@ -18,7 +18,7 @@ public class FuelTypesController : Controller
     }
 
     // GET: /FuelTypes
-    // Ada göre sıralı liste. Include ile ilanlar da yüklenir ki ilan sayısı gösterilebilsin.
+    // Ada göre sıralı liste Include ile ilanlar da yüklenir ki ilan sayısı gösterilebilsin
     public async Task<IActionResult> Index()
     {
         var fuelTypes = await _context.FuelTypes
@@ -30,14 +30,14 @@ public class FuelTypesController : Controller
     }
 
     // GET: /FuelTypes/Create
-    // Boş ekleme formunu gösterir.
+    // Boş ekleme formunu gösterir
     public IActionResult Create()
     {
         return View();
     }
 
     // POST: /FuelTypes/Create
-    // Aynı isimde kayıt yoksa ekler, sonra listeye yönlendirir (PRG).
+    // Aynı isimde kayıt yoksa ekler sonra listeye yönlendirir (PRG)
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(FuelType fuelType)
@@ -60,7 +60,7 @@ public class FuelTypesController : Controller
     }
 
     // GET: /FuelTypes/Edit/5
-    // Kaydı bulur ve formda gösterir.
+    // Kaydı bulur ve formda gösterir
     public async Task<IActionResult> Edit(int id)
     {
         var fuelType = await _context.FuelTypes.FindAsync(id);
@@ -73,7 +73,7 @@ public class FuelTypesController : Controller
     }
 
     // POST: /FuelTypes/Edit/5
-    // Tekrar kontrolünde kaydın kendisi hariç tutulur. Güvenli güncelleme: Find + alan kopyalama.
+    // Tekrar kontrolünde kaydın kendisi hariç tutulur Güvenli güncelleme: Find + alan kopyalama
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, FuelType fuelType)
@@ -107,7 +107,7 @@ public class FuelTypesController : Controller
     }
 
     // GET: /FuelTypes/Delete/5
-    // Silme onay sayfası. İlan sayısı gösterilir; ilan varsa Sil butonu çıkmaz.
+    // Silme onay sayfası İlan sayısı gösterilir; ilan varsa Sil butonu çıkmaz
     public async Task<IActionResult> Delete(int id)
     {
         var fuelType = await _context.FuelTypes
@@ -122,7 +122,7 @@ public class FuelTypesController : Controller
     }
 
     // POST: /FuelTypes/Delete/5
-    // İlişki Restrict olduğu için silmeden önce ilan var mı diye bakılır (yoksa veritabanı hata fırlatır).
+    // İlişki Restrict olduğu için silmeden önce ilan var mı diye bakılır (yoksa veritabanı hata fırlatır)
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)

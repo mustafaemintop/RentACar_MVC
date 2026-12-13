@@ -6,8 +6,8 @@ using RentACar.Models;
 
 namespace RentACar.Controllers;
 
-// Branch (Location) management, admin only.
-// Branches that have rentals cannot be deleted because of the Restrict relationship.
+// Branch (Location) management admin only
+// Branches that have rentals cannot be deleted because of the Restrict relationship
 [Authorize(Roles = "Admin")]
 public class LocationsController : Controller
 {
@@ -19,7 +19,7 @@ public class LocationsController : Controller
     }
 
     // GET: /Locations
-    // Lists branches ordered by city together with their rental counts.
+    // Lists branches ordered by city together with their rental counts
     public async Task<IActionResult> Index()
     {
         var locations = await _context.Locations
@@ -31,14 +31,14 @@ public class LocationsController : Controller
     }
 
     // GET: /Locations/Create
-    // Shows the empty branch form.
+    // Shows the empty branch form
     public IActionResult Create()
     {
         return View();
     }
 
     // POST: /Locations/Create
-    // Validates and saves a new branch, then redirects to the list (PRG).
+    // Validates and saves a new branch then redirects to the list (PRG)
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Location location)
@@ -56,7 +56,7 @@ public class LocationsController : Controller
     }
 
     // GET: /Locations/Edit/5
-    // Loads the branch to edit; returns 404 when it does not exist.
+    // Loads the branch to edit returns 404 when it does not exist
     public async Task<IActionResult> Edit(int id)
     {
         var location = await _context.Locations.FindAsync(id);
@@ -69,7 +69,7 @@ public class LocationsController : Controller
     }
 
     // POST: /Locations/Edit/5
-    // Secure update: fetch the tracked entity and copy fields instead of updating the posted entity.
+    // Secure update fetch the tracked entity and copy fields instead of updating the posted entity
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, Location form)
@@ -95,7 +95,7 @@ public class LocationsController : Controller
     }
 
     // GET: /Locations/Delete/5
-    // Shows the delete confirmation; the view warns and hides the button when rentals exist.
+    // Shows the delete confirmation the view warns and hides the button when rentals exist
     public async Task<IActionResult> Delete(int id)
     {
         var location = await _context.Locations
@@ -110,7 +110,7 @@ public class LocationsController : Controller
     }
 
     // POST: /Locations/Delete/5
-    // Repeats the Restrict check on POST so a crafted request cannot reach the database error.
+    // Repeats the Restrict check on POST so a crafted request cannot reach the database error
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)

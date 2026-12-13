@@ -6,7 +6,7 @@ using RentACar.Models;
 
 namespace RentACar.Controllers;
 
-// Marka yönetimi. [Authorize] sınıfın üstünde olduğu için tüm action'lar sadece Admin'e açıktır.
+// Marka yönetimi [Authorize] sınıfın üstünde olduğu için tüm actionlar sadece Admine açıktır
 [Authorize(Roles = "Admin")]
 public class BrandsController : Controller
 {
@@ -18,7 +18,7 @@ public class BrandsController : Controller
     }
 
     // GET: /Brands
-    // Ada göre sıralı liste. Include ile ilanlar da yüklenir ki ilan sayısı gösterilebilsin.
+    // Ada göre sıralı liste Include ile ilanlar da yüklenir ki ilan sayısı gösterilebilsin
     public async Task<IActionResult> Index()
     {
         var brands = await _context.Brands
@@ -30,14 +30,14 @@ public class BrandsController : Controller
     }
 
     // GET: /Brands/Create
-    // Boş ekleme formunu gösterir.
+    // Boş ekleme formunu gösterir
     public IActionResult Create()
     {
         return View();
     }
 
     // POST: /Brands/Create
-    // Aynı isimde kayıt yoksa ekler, sonra listeye yönlendirir (PRG).
+    // Aynı isimde kayıt yoksa ekler sonra listeye yönlendirir (PRG)
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Brand brand)
@@ -60,7 +60,7 @@ public class BrandsController : Controller
     }
 
     // GET: /Brands/Edit/5
-    // Kaydı bulur ve formda gösterir.
+    // Kaydı bulur ve formda gösterir
     public async Task<IActionResult> Edit(int id)
     {
         var brand = await _context.Brands.FindAsync(id);
@@ -73,7 +73,7 @@ public class BrandsController : Controller
     }
 
     // POST: /Brands/Edit/5
-    // Tekrar kontrolünde kaydın kendisi hariç tutulur. Güvenli güncelleme: Find + alan kopyalama.
+    // Tekrar kontrolünde kaydın kendisi hariç tutulur Güvenli güncelleme: Find + alan kopyalama
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, Brand brand)
@@ -107,7 +107,7 @@ public class BrandsController : Controller
     }
 
     // GET: /Brands/Delete/5
-    // Silme onay sayfası. İlan sayısı gösterilir; ilan varsa Sil butonu çıkmaz.
+    // Silme onay sayfası İlan sayısı gösterilir ilan varsa Sil butonu çıkmaz
     public async Task<IActionResult> Delete(int id)
     {
         var brand = await _context.Brands
@@ -122,7 +122,7 @@ public class BrandsController : Controller
     }
 
     // POST: /Brands/Delete/5
-    // İlişki Restrict olduğu için silmeden önce ilan var mı diye bakılır (yoksa veritabanı hata fırlatır).
+    // İlişki Restrict olduğu için silmeden önce ilan var mı diye bakılır (yoksa veritabanı hata fırlatır)
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)

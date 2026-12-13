@@ -2,9 +2,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RentACar.Models;
 
-// İlana yazılan yorum.
-// Kullanıcılar ayrı veritabanında (CustomerAuth.db) olduğu için FK kurulamaz;
-// yorum sahibi UserId ve UserEmail ile (kod tarafında) eşleştirilir.
+// İlana yazılan yorum
+// Kullanıcılar ayrı veritabanında (CustomerAuth.db) olduğu için FK kurulamaz
+// yorum sahibi UserId ve UserEmail ile (kod tarafında) eşleştirilir
 public class Comment
 {
     public int Id { get; set; }
@@ -12,7 +12,7 @@ public class Comment
     public int CarId { get; set; }
     public Car? Car { get; set; }
 
-    // UserId ve UserEmail formdan değil, giriş yapan kullanıcıdan alınır.
+    // UserId ve UserEmail formdan değil giriş yapan kullanıcıdan alınır
     public string UserId { get; set; } = string.Empty;
     public string UserEmail { get; set; } = string.Empty;
 
@@ -22,6 +22,6 @@ public class Comment
 
     public DateTime CreatedAt { get; set; }
 
-    // Yorum düzenlenmişse dolu olur.
+    // Yorum düzenlenmişse dolu olur
     public DateTime? UpdatedAt { get; set; }
 }

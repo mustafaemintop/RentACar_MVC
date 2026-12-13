@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RentACar.ViewModels;
 
-// Kayıt formunun modeli (View ile Controller arasındaki aracı sınıf).
+// Kayıt formunun modeli (View ile Controller arasındaki aracı sınıf)
 public class RegisterViewModel
 {
     [Required(ErrorMessage = "Ad soyad zorunludur.")]

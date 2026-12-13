@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RentACar.Models;
 
-// Aracın teslim alınacağı şube. Bir şubenin birden çok kiralaması olabilir (1-N).
+// Aracın teslim alınacağı şube Bir şubenin birden çok kiralaması olabilir (1-N)
 public class Location
 {
     public int Id { get; set; }

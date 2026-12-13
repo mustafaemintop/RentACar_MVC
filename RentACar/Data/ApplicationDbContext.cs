@@ -5,8 +5,8 @@ using RentACar.Models;
 namespace RentACar.Data;
 
 // 1. VERİTABANI (CustomerAuth.db): Kullanıcı ve rol tabloları (AspNetUsers, AspNetRoles...)
-// ve müşteriyle ilgili tablolar (profil, iletişim mesajları).
-// Müşteri bilgileri iş verisinden (araç, kiralama) tamamen ayrı tutulur.
+// ve müşteriyle ilgili tablolar (profil, iletişim mesajları)
+// Müşteri bilgileri iş verisinden (araç ve kiralama) tamamen ayrı tutulur
 public class ApplicationDbContext : IdentityDbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
@@ -16,10 +16,10 @@ public class ApplicationDbContext : IdentityDbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // Identity tablolarının (AspNetUsers vb.) oluşması için bu satır şart.
+        // Identity tablolarının (AspNetUsers vb) oluşması için bu satır şart
         base.OnModelCreating(modelBuilder);
 
-        // Her kullanıcının tek bir profili olabilir.
+        // Her kullanıcının tek bir profili olabilir
         modelBuilder.Entity<UserProfile>().HasIndex(p => p.UserId).IsUnique();
     }
 }

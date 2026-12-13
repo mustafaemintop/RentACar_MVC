@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RentACar.Models;
 
-// İlan (araç) tablosu. Marka ve yakıt türü ayrı tablolara FK ile bağlıdır.
+// İlan (araç) tablosu marka ve yakıt türü ayrı tablolara FK ile bağlıdır
 public class Car
 {
     public int Id { get; set; }
@@ -21,7 +21,7 @@ public class Car
     [Range(0, 1000000, ErrorMessage = "Kilometre 0-1.000.000 arasında olmalı.")]
     public int Mileage { get; set; }
 
-    // Fiyatlar tam lira olarak tutulur (int): kuruş gerekmez, ondalık ayıracı (virgül/nokta) sorunu da çıkmaz.
+    // Fiyatlar tam lira olarak tutulur (int) kuruş gerekmez ondalık ayıracı (virgül/nokta) sorunu da çıkmaz
     [Range(1, 100000, ErrorMessage = "Fiyat 1-100.000 ₺ arasında olmalı.")]
     public int DailyPrice { get; set; }
 
@@ -29,7 +29,7 @@ public class Car
     public int FuelTypeId { get; set; }
     public FuelType? FuelType { get; set; }
 
-    // Opsiyonel alan: [Required] yok. Boş bırakılırsa ekranda "Belirtilmedi" yazılır.
+    // Opsiyonel alan [Required] yok Boş bırakılırsa ekranda "Belirtilmedi" yazılır
     [StringLength(50, ErrorMessage = "Motor gücü en fazla 50 karakter olabilir.")]
     public string? EnginePower { get; set; }
 
@@ -39,7 +39,7 @@ public class Car
     [StringLength(500)]
     public string? ImageUrl { get; set; }
 
-    // Navigation property'ler (veritabanında sütun değildir).
+    // Navigation propertyler (veritabanında sütun değildir)
     public List<Comment> Comments { get; set; } = new();
     public List<Rental> Rentals { get; set; } = new();
 }

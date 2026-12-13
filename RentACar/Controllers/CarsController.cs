@@ -8,9 +8,7 @@ using RentACar.ViewModels;
 
 namespace RentACar.Controllers;
 
-// İlan (Car) controller'ı.
-// Vitrin kısmı (listeleme, filtre, detay) Kişi 3'e, admin yönetimi (ekle, düzenle, sil) Kişi 2'ye aittir.
-// Herkes SADECE kendi #region bloğunun içini doldurur.
+
 public class CarsController : Controller
 {
     private readonly CarRentalDbContext _context;
@@ -20,11 +18,7 @@ public class CarsController : Controller
         _context = context;
     }
 
-    #region KİŞİ 3 — Vitrin: listeleme, filtreleme, sayfalama, detay
 
-    // GET: /Cars?page=1&minPrice=&maxPrice=&brandId=&fuelTypeId=
-    // Tüm ilanlar: filtreler ve sayfalama veritabanında (SQL'de) uygulanır, tüm tablo belleğe çekilmez.
-    // Sıra: filtrele (Where) -> say (Count) -> sırala (OrderBy) -> sayfala (Skip/Take) -> çalıştır (ToList).
     public async Task<IActionResult> Index(int page = 1, int? minPrice = null,
         int? maxPrice = null, int? brandId = null, int? fuelTypeId = null)
     {
@@ -55,7 +49,7 @@ public class CarsController : Controller
         int totalCount = await query.CountAsync();
         int totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
 
-        // Hiç ilan yoksa da "Sayfa 1 / 1" görünsün; ?page=0 veya ?page=99 hata vermesin.
+        // Hiç ilan yoksa da "Sayfa 1 / 1" görünsün; ?page=0 veya ?page=99 hata vermesin
         if (totalPages == 0) totalPages = 1;
         if (page < 1) page = 1;
         if (page > totalPages) page = totalPages;
@@ -66,7 +60,7 @@ public class CarsController : Controller
             .Take(pageSize)
             .ToListAsync();
 
-        // Filtre değerleri view'a geri gönderilir; sayfa linklerinde kaybolmasın diye.
+        // Filtre değerleri viewa geri gönderilir sayfa linklerinde kaybolmasın diye
         ViewBag.MinPrice = minPrice;
         ViewBag.MaxPrice = maxPrice;
         ViewBag.BrandId = brandId;
@@ -86,7 +80,7 @@ public class CarsController : Controller
     }
 
     // GET: /Cars/Details/5
-    // İlan detayı: marka, yakıt türü ve yorumlar tek sorguda (Eager Loading) yüklenir.
+    // İlan detayı: marka yakıt türü ve yorumlar tek sorguda (Eager Loading) yüklenir
     public async Task<IActionResult> Details(int id)
     {
         var car = await _context.Cars
@@ -103,12 +97,9 @@ public class CarsController : Controller
         return View(car);
     }
 
-    #endregion
 
-    #region KİŞİ 2 — Admin ilan yönetimi: ekleme, düzenleme, silme
-
-    // Create/Edit formlarındaki marka ve yakıt türü dropdown'larını doldurur (ViewBag + SelectList).
-    // car verilirse onun markası ve yakıt türü seçili gelir.
+    // Create/Edit formlarındaki marka ve yakıt türü dropdownlarını doldurur (ViewBag + SelectList)
+    // car verilirse onun markası ve yakıt türü seçili gelir
     private async Task LoadDropdownsAsync(Car? car = null)
     {
         ViewBag.Brands = new SelectList(
@@ -118,7 +109,7 @@ public class CarsController : Controller
     }
 
     // GET: /Cars/Create
-    // Boş ilan formunu dropdown'ları doldurulmuş olarak gösterir.
+    // Boş ilan formunu dropdownları doldurulmuş olarak gösterir
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create()
     {
@@ -127,7 +118,7 @@ public class CarsController : Controller
     }
 
     // POST: /Cars/Create
-    // Form geçerliyse ilanı kaydeder ve yönlendirir (PRG: F5 ile aynı ilan iki kez eklenmez).
+    // Form geçerliyse ilanı kaydeder ve yönlendirir (PRG: F5 ile aynı ilan iki kez eklenmez)
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
@@ -135,7 +126,7 @@ public class CarsController : Controller
     {
         if (!ModelState.IsValid)
         {
-            // Dropdown'lar formla birlikte geri gelmez, yeniden doldurulmalı.
+            // Dropdownlar formla birlikte geri gelmez yeniden doldurulmalı
             await LoadDropdownsAsync(car);
             return View(car);
         }
@@ -148,7 +139,7 @@ public class CarsController : Controller
     }
 
     // GET: /Cars/Edit/5
-    // İlanı bulur ve formu mevcut değerleriyle gösterir.
+    // İlanı bulur ve formu mevcut değerleriyle gösterir
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int id)
     {
@@ -163,7 +154,7 @@ public class CarsController : Controller
     }
 
     // POST: /Cars/Edit/5
-    // Güvenli güncelleme: Update() yerine kayıt veritabanından çekilip alanlar tek tek kopyalanır.
+    // Güvenli güncelleme: Update() yerine kayıt veritabanından çekilip alanlar tek tek kopyalanır
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
@@ -202,7 +193,7 @@ public class CarsController : Controller
     }
 
     // GET: /Cars/Delete/5 (silme onay sayfası)
-    // Kaç yorumun silineceğini ve kiralama geçmişi olup olmadığını da gösterir.
+    // Kaç yorumun silineceğini ve kiralama geçmişi olup olmadığını da gösterir
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -221,7 +212,7 @@ public class CarsController : Controller
     }
 
     // POST: /Cars/Delete/5
-    // Kiralaması olan ilan silinmez (Restrict). Yorumlar Cascade sayesinde otomatik silinir.
+    // Kiralaması olan ilan silinmez (Restrict). Yorumlar Cascade sayesinde otomatik silinir
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
@@ -233,7 +224,7 @@ public class CarsController : Controller
             return NotFound();
         }
 
-        // Sil butonu gizli olsa da URL'ye doğrudan POST atılabilir, bu yüzden tekrar kontrol edilir.
+        // Sil butonu gizli olsa da URLye doğrudan POST atılabilir bu yüzden tekrar kontrol edilir
         if (await _context.Rentals.AnyAsync(r => r.CarId == id))
         {
             TempData["Error"] = "Bu ilanın kiralama geçmişi var, silinemez. Yayından kaldırmak için stoğu 0 yapın.";
@@ -247,6 +238,6 @@ public class CarsController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    #endregion
+
 }
 

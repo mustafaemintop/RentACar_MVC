@@ -9,8 +9,8 @@ using RentACar.ViewModels;
 
 namespace RentACar.Controllers;
 
-// Rental lifecycle: create a rental, list the user's active rentals,
-// show the admin revenue list and handle "returned" (stock increase).
+// Rental lifecycle create a rental list the users active rentals
+// show the admin revenue list and handle "returned" (stock increase)
 public class RentalsController : Controller
 {
     private readonly CarRentalDbContext _context;
@@ -23,7 +23,7 @@ public class RentalsController : Controller
     }
 
     // GET: /Rentals/Create?carId=5
-    // Shows the confirmation page for the selected car; out-of-stock cars are sent back to details.
+    // Shows the confirmation page for the selected car out-of-stock cars are sent back to details
     [Authorize(Roles = "User")]
     public async Task<IActionResult> Create(int carId)
     {
@@ -53,7 +53,7 @@ public class RentalsController : Controller
     }
 
     // POST: /Rentals/Create
-    // Recalculates the price on the server (form values are not trusted) and decreases stock by one.
+    // Recalculates the price on the server (form values are not trusted) and decreases stock by one
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "User")]
@@ -78,7 +78,7 @@ public class RentalsController : Controller
 
         if (!ModelState.IsValid)
         {
-            // Refill the display-only fields and the dropdown before showing the form again.
+            // Refill the display only fields and the dropdown before showing the form again
             vm.CarTitle = $"{car.Brand!.Name} {car.ModelName}";
             vm.DailyPrice = car.DailyPrice;
             vm.StockCount = car.StockCount;
@@ -94,21 +94,21 @@ public class RentalsController : Controller
             UserId = _userManager.GetUserId(User)!,
             UserEmail = User.Identity!.Name!,
             Days = vm.Days,
-            TotalPrice = vm.Days * car.DailyPrice, // Backend calculation; the form never sends a price.
+            TotalPrice = vm.Days * car.DailyPrice, // Backend calculation the form never sends a price
             RentalDate = DateTime.Now,
             IsReturned = false
         };
 
         car.StockCount -= 1;
         _context.Rentals.Add(rental);
-        await _context.SaveChangesAsync(); // Stock and rental are written in a single transaction.
+        await _context.SaveChangesAsync(); // Stock and rental are written in a single transaction
 
         TempData["Success"] = $"{car.Brand!.Name} {car.ModelName} was rented for {vm.Days} day(s).";
         return RedirectToAction(nameof(MyRentals));
     }
 
     // GET: /Rentals/MyRentals
-    // Lists only the signed-in user's active (not yet returned) rentals.
+    // Lists only the signed in users active (not yet returned) rentals
     [Authorize(Roles = "User")]
     public async Task<IActionResult> MyRentals()
     {
@@ -125,7 +125,7 @@ public class RentalsController : Controller
     }
 
     // GET: /Rentals/AdminRentals
-    // Admin list of all rentals; revenue includes returned rentals because that money was earned.
+    // Admin list of all rentals revenue includes returned rentals because that money was earned
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> AdminRentals()
     {
@@ -142,7 +142,7 @@ public class RentalsController : Controller
     }
 
     // POST: /Rentals/ReturnCar
-    // Marks the rental as returned and increases stock by one; a second submit is ignored.
+    // Marks the rental as returned and increases stock by one a second submit is ignored
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
@@ -156,7 +156,7 @@ public class RentalsController : Controller
 
         if (rental.IsReturned)
         {
-            // Prevents stock from increasing twice on a double click.
+            // Prevents stock from increasing twice on a double click
             TempData["Error"] = "This rental has already been returned.";
             return RedirectToAction(nameof(AdminRentals));
         }
@@ -170,7 +170,7 @@ public class RentalsController : Controller
         return RedirectToAction(nameof(AdminRentals));
     }
 
-    // Fills the branch dropdown; ordered by city so the list stays readable and stable.
+    // Fills the branch dropdown ordered by city so the list stays readable and stable
     private async Task FillLocationsAsync()
     {
         ViewBag.Locations = new SelectList(

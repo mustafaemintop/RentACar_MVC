@@ -6,18 +6,18 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
-// İki ayrı veritabanı: kullanıcılar (Identity) ve iş verisi (araç, kiralama, yorum...).
+// İki ayrı veritabanı kullanıcılar (Identity) ve iş verisi (araç, kiralama, yorum...)
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("IdentityConnection")));
 builder.Services.AddDbContext<CarRentalDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("CarRentalConnection")));
 
-// Identity: kullanıcı ve rol yönetimi, kullanıcılar ApplicationDbContext'te tutulur.
+// Identity :kullanıcı ve rol yönetimi kullanıcılar ApplicationDbContextte tutulur
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
 
-// Giriş yapılmamışsa (401) Login'e, yetki yoksa (403) AccessDenied'a yönlendir.
+// Giriş yapılmamışsa (401) Logine yetki yoksa (403) AccessDenieda yönlendir
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Account/Login";
@@ -35,8 +35,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
-app.UseAuthentication(); // Önce kimlik doğrulama (bu kişi kim?)
-app.UseAuthorization();  // Sonra yetkilendirme (bu kişi ne yapabilir?)
+app.UseAuthentication(); // Önce kimlik doğrulama (bu kişi kim)
+app.UseAuthorization();  // Sonra yetkilendirme (bu kişi ne yapabilir)
 
 app.MapStaticAssets();
 
@@ -45,7 +45,7 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-// Rolleri ve test kullanıcılarını ekle (tablolar dotnet ef database update ile oluşturulmuş olmalı).
+// Rolleri ve test kullanıcılarını ekle (tablolar dotnet ef database update ile oluşturulmuş olmalı)
 await DbSeeder.SeedAsync(app);
 
 app.Run();
