@@ -1,0 +1,38 @@
+@model List<Brand>
+@{
+    ViewData["Title"] = "Markalar";
+}
+
+<h2>Markalar</h2>
+
+<p><a asp-action="Create" class="btn btn-primary">+ Yeni Marka</a></p>
+
+@if (Model.Count == 0)
+{
+    <p>Henüz marka yok.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Marka</th>
+                <th>İlan Sayısı</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var brand in Model)
+            {
+                <tr>
+                    <td>@brand.Name</td>
+                    <td>@brand.Cars.Count</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@brand.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                        <a asp-action="Delete" asp-route-id="@brand.Id" class="btn btn-sm btn-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

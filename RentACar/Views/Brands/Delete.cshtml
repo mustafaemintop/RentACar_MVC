@@ -1,0 +1,22 @@
+@model Brand
+@{
+    ViewData["Title"] = "Markayı Sil";
+}
+
+<h2>Markayı Sil</h2>
+
+<p><strong>@Model.Name</strong> — ilan sayısı: @Model.Cars.Count</p>
+
+@if (Model.Cars.Count > 0)
+{
+    <div class="alert alert-warning">Bu markaya ait ilanlar var, önce onları silin.</div>
+    <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+}
+else
+{
+    <p>Bu kaydı silmek istediğinize emin misiniz?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Sil</button>
+        <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+    </form>
+}

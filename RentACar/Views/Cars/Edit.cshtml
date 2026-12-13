@@ -1,0 +1,74 @@
+@model Car
+@{
+    ViewData["Title"] = "İlanı Düzenle";
+}
+
+<h2>İlanı Düzenle</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label class="form-label">Marka</label>
+                <select asp-for="BrandId" asp-items="ViewBag.Brands" class="form-select" data-val-required="Lütfen bir marka seçin.">
+                    <option value="">-- Marka seçin --</option>
+                </select>
+                <span asp-validation-for="BrandId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Model</label>
+                <input asp-for="ModelName" class="form-control" />
+                <span asp-validation-for="ModelName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Yıl</label>
+                <input asp-for="Year" class="form-control" data-val-required="Yıl zorunludur." />
+                <span asp-validation-for="Year" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Kilometre</label>
+                <input asp-for="Mileage" class="form-control" data-val-required="Kilometre zorunludur." />
+                <span asp-validation-for="Mileage" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Günlük Fiyat (₺)</label>
+                <input asp-for="DailyPrice" class="form-control" data-val-required="Günlük fiyat zorunludur." />
+                <span asp-validation-for="DailyPrice" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Yakıt Türü</label>
+                <select asp-for="FuelTypeId" asp-items="ViewBag.FuelTypes" class="form-select" data-val-required="Lütfen bir yakıt türü seçin.">
+                    <option value="">-- Yakıt türü seçin --</option>
+                </select>
+                <span asp-validation-for="FuelTypeId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Motor Gücü</label>
+                <small class="text-muted">(İsteğe bağlı — boş bırakılırsa 'Belirtilmedi' görünür)</small>
+                <input asp-for="EnginePower" class="form-control" />
+                <span asp-validation-for="EnginePower" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Stok Adedi</label>
+                <input asp-for="StockCount" class="form-control" data-val-required="Stok adedi zorunludur." />
+                <span asp-validation-for="StockCount" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Görsel URL</label>
+                <small class="text-muted">(İsteğe bağlı)</small>
+                <input asp-for="ImageUrl" class="form-control" />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
