@@ -1,0 +1,62 @@
+@model List<Rental>
+@{
+    ViewData["Title"] = "Rentals";
+}
+
+<h2>Rentals</h2>
+
+<div class="alert alert-info d-flex flex-wrap gap-4">
+    <div><strong>Total Revenue:</strong> @ViewBag.TotalRevenue ₺</div>
+    <div><strong>Active Rentals:</strong> @ViewBag.ActiveCount</div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No rentals have been made yet.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Car</th>
+                <th>Renter</th>
+                <th>Branch</th>
+                <th>Date</th>
+                <th>Days</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rental in Model)
+            {
+                <tr>
+                    <td>@rental.Car!.Brand!.Name @rental.Car.ModelName</td>
+                    <td>@rental.UserEmail</td>
+                    <td>@rental.Location!.Name</td>
+                    <td>@rental.RentalDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@rental.Days</td>
+                    <td>@rental.TotalPrice ₺</td>
+                    <td>
+                        @if (!rental.IsReturned)
+                        {
+                            <form asp-action="ReturnCar" method="post" class="d-inline">
+                                <input type="hidden" name="rentalId" value="@rental.Id" />
+                                <button type="submit" class="btn btn-sm btn-success">Mark as Returned</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Completed</span>
+                            @if (rental.ReturnDate.HasValue)
+                            {
+                                <span class="text-muted small">@rental.ReturnDate.Value.ToString("dd.MM.yyyy HH:mm")</span>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,71 @@
+@model RentalCreateViewModel
+@{
+    ViewData["Title"] = "Rental Confirmation";
+}
+
+<h2>Rental Confirmation</h2>
+
+<div class="card mb-4">
+    <div class="row g-0">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <div class="col-md-4">
+                <img src="@Model.ImageUrl" alt="@Model.CarTitle" class="img-fluid rounded-start" />
+            </div>
+        }
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">@Model.CarTitle</h5>
+                <p class="card-text mb-1">Daily price: <strong>@Model.DailyPrice ₺</strong></p>
+                <p class="card-text mb-0">Available stock: <strong>@Model.StockCount</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="CarId" />
+
+            <div class="mb-3">
+                <label asp-for="Days" class="form-label">How many days will you rent?</label>
+                <input asp-for="Days" type="number" min="1" max="30" class="form-control"
+                       id="days" oninput="updateTotal()" />
+                <span asp-validation-for="Days" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="LocationId" class="form-label">Pick-up branch</label>
+                <select asp-for="LocationId" asp-items="ViewBag.Locations" class="form-select">
+                    <option value="">-- Select a branch --</option>
+                </select>
+                <span asp-validation-for="LocationId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Total Amount</label>
+                <div><strong id="total"></strong></div>
+            </div>
+
+            <p class="text-muted">This is a demo rental; no payment is taken.</p>
+
+            <button type="submit" class="btn btn-primary">Confirm Rental</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Informational only; the real amount is always calculated on the server.
+        const dailyPrice = @Model.DailyPrice;
+        function updateTotal() {
+            const days = parseInt(document.getElementById('days').value) || 0;
+            document.getElementById('total').textContent = (days * dailyPrice) + ' ₺';
+        }
+        updateTotal();
+    </script>
+}
