@@ -23,16 +23,84 @@ public class CarsController : Controller
     #region KİŞİ 3 — Vitrin: listeleme, filtreleme, sayfalama, detay
 
     // GET: /Cars?page=1&minPrice=&maxPrice=&brandId=&fuelTypeId=
+    // Tüm ilanlar: filtreler ve sayfalama veritabanında (SQL'de) uygulanır, tüm tablo belleğe çekilmez.
+    // Sıra: filtrele (Where) -> say (Count) -> sırala (OrderBy) -> sayfala (Skip/Take) -> çalıştır (ToList).
     public async Task<IActionResult> Index(int page = 1, int? minPrice = null,
         int? maxPrice = null, int? brandId = null, int? fuelTypeId = null)
     {
-        return View(); // TODO Kişi 3
+        const int pageSize = 10;
+
+        IQueryable<Car> query = _context.Cars
+            .Include(c => c.Brand)
+            .Include(c => c.FuelType)
+            .AsNoTracking();
+
+        if (minPrice.HasValue)
+        {
+            query = query.Where(c => c.DailyPrice >= minPrice.Value);
+        }
+        if (maxPrice.HasValue)
+        {
+            query = query.Where(c => c.DailyPrice <= maxPrice.Value);
+        }
+        if (brandId.HasValue)
+        {
+            query = query.Where(c => c.BrandId == brandId.Value);
+        }
+        if (fuelTypeId.HasValue)
+        {
+            query = query.Where(c => c.FuelTypeId == fuelTypeId.Value);
+        }
+
+        int totalCount = await query.CountAsync();
+        int totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+        // Hiç ilan yoksa da "Sayfa 1 / 1" görünsün; ?page=0 veya ?page=99 hata vermesin.
+        if (totalPages == 0) totalPages = 1;
+        if (page < 1) page = 1;
+        if (page > totalPages) page = totalPages;
+
+        var cars = await query
+            .OrderBy(c => c.DailyPrice).ThenBy(c => c.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
+
+        // Filtre değerleri view'a geri gönderilir; sayfa linklerinde kaybolmasın diye.
+        ViewBag.MinPrice = minPrice;
+        ViewBag.MaxPrice = maxPrice;
+        ViewBag.BrandId = brandId;
+        ViewBag.FuelTypeId = fuelTypeId;
+        ViewBag.Brands = new SelectList(
+            await _context.Brands.OrderBy(b => b.Name).ToListAsync(), "Id", "Name", brandId);
+        ViewBag.FuelTypes = new SelectList(
+            await _context.FuelTypes.OrderBy(f => f.Name).ToListAsync(), "Id", "Name", fuelTypeId);
+
+        return View(new CarListViewModel
+        {
+            Cars = cars,
+            CurrentPage = page,
+            TotalPages = totalPages,
+            TotalCount = totalCount
+        });
     }
 
     // GET: /Cars/Details/5
+    // İlan detayı: marka, yakıt türü ve yorumlar tek sorguda (Eager Loading) yüklenir.
     public async Task<IActionResult> Details(int id)
     {
-        return View(); // TODO Kişi 3
+        var car = await _context.Cars
+            .Include(c => c.Brand)
+            .Include(c => c.FuelType)
+            .Include(c => c.Comments)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(c => c.Id == id);
+        if (car == null)
+        {
+            return NotFound();
+        }
+
+        return View(car);
     }
 
     #endregion
@@ -181,3 +249,4 @@ public class CarsController : Controller
 
     #endregion
 }
+

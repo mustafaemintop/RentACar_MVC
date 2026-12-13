@@ -1,0 +1,87 @@
+@model CarListViewModel
+@{
+    ViewData["Title"] = "Tüm İlanlar";
+}
+
+<h2>Tüm İlanlar</h2>
+<p class="text-muted">Sayfa @Model.CurrentPage / @Model.TotalPages · Bu sayfada @Model.Cars.Count ilan listeleniyor</p>
+
+@* Filtre formu GET ile gönderilir, böylece filtreler URL'de görünür ve paylaşılabilir. *@
+<form asp-action="Index" method="get" class="row g-2 align-items-end mb-4">
+    <div class="col-md-2">
+        <label class="form-label">En Az Fiyat (₺)</label>
+        <input type="number" name="minPrice" value="@ViewBag.MinPrice" min="0" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">En Çok Fiyat (₺)</label>
+        <input type="number" name="maxPrice" value="@ViewBag.MaxPrice" min="0" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Marka</label>
+        <select name="brandId" asp-items="ViewBag.Brands" class="form-select">
+            <option value="">Tümü</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Yakıt Türü</label>
+        <select name="fuelTypeId" asp-items="ViewBag.FuelTypes" class="form-select">
+            <option value="">Tümü</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary">Filtrele</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Temizle</a>
+    </div>
+</form>
+
+@if (Model.Cars.Count == 0)
+{
+    <p>Filtrelere uygun ilan bulunamadı.</p>
+}
+
+<div class="row">
+    @foreach (var car in Model.Cars)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                @if (car.ImageUrl != null)
+                {
+                    <img src="@car.ImageUrl" class="card-img-top" alt="@car.ModelName" />
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@car.Brand!.Name @car.ModelName</h5>
+                    @if (car.StockCount == 0)
+                    {
+                        <span class="badge bg-danger">Stokta Yok</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Kalan: @car.StockCount adet</span>
+                    }
+                    <p class="card-text mt-2 mb-1">@car.Year · @car.Mileage km · @car.FuelType!.Name</p>
+                    <p class="card-text mb-1">Motor gücü: @(car.EnginePower ?? "Belirtilmedi")</p>
+                    <p class="card-text"><strong>@car.DailyPrice ₺ / gün</strong></p>
+                    <a asp-action="Details" asp-route-id="@car.Id" class="btn btn-primary">İncele</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@* Sayfa numaraları: her linkte filtreler de taşınır. *@
+<nav>
+    <ul class="pagination">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@i"
+                   asp-route-minPrice="@ViewBag.MinPrice"
+                   asp-route-maxPrice="@ViewBag.MaxPrice"
+                   asp-route-brandId="@ViewBag.BrandId"
+                   asp-route-fuelTypeId="@ViewBag.FuelTypeId">@i</a>
+            </li>
+        }
+    </ul>
+</nav>
