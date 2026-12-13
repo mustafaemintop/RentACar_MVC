@@ -1,17 +1,79 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using RentACar.Data;
+using RentACar.Models;
 using RentACar.ViewModels;
 
 namespace RentACar.Controllers;
 
-// Giriş, çıkış ve yetkisiz erişim sayfası. (Kayıt ol: Kişi 1, Aşama B'de eklenecek.)
+// Kayıt, giriş, çıkış, profil ve yetkisiz erişim sayfası.
 public class AccountController : Controller
 {
     private readonly SignInManager<IdentityUser> _signInManager;
+    private readonly UserManager<IdentityUser> _userManager;
+    private readonly ApplicationDbContext _context;
 
-    public AccountController(SignInManager<IdentityUser> signInManager)
+    public AccountController(SignInManager<IdentityUser> signInManager,
+        UserManager<IdentityUser> userManager, ApplicationDbContext context)
     {
         _signInManager = signInManager;
+        _userManager = userManager;
+        _context = context;
+    }
+
+    // GET: /Account/Register
+    public IActionResult Register()
+    {
+        return View();
+    }
+
+    // POST: /Account/Register
+    // Yeni kullanıcı "User" rolüyle oluşturulur, ad soyad Claim olarak eklenir,
+    // boş bir profil kaydı açılır ve kullanıcı otomatik giriş yapar.
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Register(RegisterViewModel model)
+    {
+        // İki şifre aynı olmalı.
+        if (model.Password != model.ConfirmPassword)
+        {
+            ModelState.AddModelError("ConfirmPassword", "Şifreler eşleşmiyor.");
+        }
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        // Bu e-posta ile kayıtlı kullanıcı var mı? (UserName = Email olarak kaydediliyor)
+        if (await _userManager.FindByNameAsync(model.Email) != null)
+        {
+            ModelState.AddModelError("Email", "Bu e-posta zaten kayıtlı.");
+            return View(model);
+        }
+
+        var user = new IdentityUser { UserName = model.Email, Email = model.Email };
+        var result = await _userManager.CreateAsync(user, model.Password);
+        if (!result.Succeeded)
+        {
+            // Identity'nin şifre kuralları sağlanmadıysa kayıt oluşmaz.
+            ModelState.AddModelError("Password", "Şifre en az 6 karakter olmalı ve büyük harf, küçük harf, rakam ve sembol içermeli.");
+            return View(model);
+        }
+
+        await _userManager.AddToRoleAsync(user, "User");
+        await _userManager.AddClaimAsync(user, new Claim("FullName", model.FullName));
+
+        // Kullanıcının boş profilini oluştur (Profilim sayfasından doldurulur).
+        _context.UserProfiles.Add(new UserProfile { UserId = user.Id });
+        await _context.SaveChangesAsync();
+
+        // Kayıttan sonra otomatik giriş.
+        await _signInManager.PasswordSignInAsync(model.Email, model.Password, false, lockoutOnFailure: false);
+        TempData["Success"] = "Kayıt başarılı, hoş geldiniz!";
+        return RedirectToAction("Index", "Home");
     }
 
     // GET: /Account/Login
@@ -56,6 +118,55 @@ public class AccountController : Controller
     {
         await _signInManager.SignOutAsync();
         return RedirectToAction("Index", "Home");
+    }
+
+    // GET: /Account/Profile
+    // Giriş yapan kullanıcının profilini gösterir.
+    [Authorize]
+    public async Task<IActionResult> Profile()
+    {
+        var userId = _userManager.GetUserId(User);
+        var profile = await _context.UserProfiles.FirstOrDefaultAsync(p => p.UserId == userId);
+
+        var model = new ProfileViewModel();
+        // Seed ile oluşan test hesaplarının profili olmayabilir; o zaman form boş gelir.
+        if (profile != null)
+        {
+            model.Phone = profile.Phone;
+            model.City = profile.City;
+            model.LicenseYear = profile.LicenseYear;
+        }
+        return View(model);
+    }
+
+    // POST: /Account/Profile
+    // Profil güncellenir. Kullanıcı sadece kendi profilini değiştirebilir (UserId formdan alınmaz).
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize]
+    public async Task<IActionResult> Profile(ProfileViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var userId = _userManager.GetUserId(User);
+        var profile = await _context.UserProfiles.FirstOrDefaultAsync(p => p.UserId == userId);
+        if (profile == null)
+        {
+            profile = new UserProfile { UserId = userId! };
+            _context.UserProfiles.Add(profile);
+        }
+
+        // Kayıt veritabanından çekilip alanlar tek tek güncellenir.
+        profile.Phone = model.Phone;
+        profile.City = model.City;
+        profile.LicenseYear = model.LicenseYear;
+        await _context.SaveChangesAsync();
+
+        TempData["Success"] = "Profiliniz güncellendi.";
+        return RedirectToAction(nameof(Profile));
     }
 
     // GET: /Account/AccessDenied

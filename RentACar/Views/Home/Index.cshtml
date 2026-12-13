@@ -1,8 +1,45 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model List<Car>
+@{
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h2>Stoğu Azalan Araçlar</h2>
+<p class="text-muted">Kaçırmadan kirala. Adedi en az kalan üç ilan burada.</p>
+
+@if (Model.Count == 0)
+{
+    <p>Şu an stokta araç bulunmuyor.</p>
+}
+
+<div class="row">
+    @* Stokta 3'ten az araç olsa da hata vermesin diye foreach ile dönülür. *@
+    @foreach (var car in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                @if (car.ImageUrl != null)
+                {
+                    <img src="@car.ImageUrl" class="card-img-top" alt="@car.ModelName" />
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@car.Brand!.Name @car.ModelName</h5>
+                    @if (car.StockCount == 1)
+                    {
+                        <span class="badge bg-danger">Son 1 adet</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Kalan: @car.StockCount adet</span>
+                    }
+                    <p class="card-text mt-2">@car.Year · @car.Mileage km · @car.FuelType!.Name</p>
+                    <p class="card-text"><strong>@car.DailyPrice ₺ / gün</strong></p>
+                    <a asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id" class="btn btn-primary">İncele</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="text-center mt-3">
+    <a asp-controller="Cars" asp-action="Index" class="btn btn-outline-secondary">Tüm İlanları Gör</a>
 </div>

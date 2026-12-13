@@ -27,6 +27,9 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="Cars" asp-action="Index">Tüm İlanlar</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Contact">İletişim</a>
+                        </li>
 
                         @* Sadece User rolü *@
                         @if (User.IsInRole("User"))
@@ -51,6 +54,7 @@
                                     <li><a class="dropdown-item" asp-controller="Brands" asp-action="Index">Markalar</a></li>
                                     <li><a class="dropdown-item" asp-controller="FuelTypes" asp-action="Index">Yakıt Türleri</a></li>
                                     <li><a class="dropdown-item" asp-controller="Locations" asp-action="Index">Şubeler</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Home" asp-action="Messages">Mesajlar</a></li>
                                 </ul>
                             </li>
                         }
@@ -61,10 +65,14 @@
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
+                                @* Ad soyad, girişte cookie'ye yazılan "FullName" claim'inden okunur. *@
                                 <span class="nav-link text-dark">
-                                    @User.Identity.Name
+                                    @User.FindFirstValue("FullName")
                                     <span class="badge bg-secondary">@(User.IsInRole("Admin") ? "Admin" : "User")</span>
                                 </span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Profile">Profilim</a>
                             </li>
                             <li class="nav-item">
                                 @* Çıkış POST ile yapılır, bu yüzden buton bir form içindedir. *@
@@ -77,6 +85,9 @@
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Kayıt Ol</a>
                             </li>
                         }
                     </ul>
@@ -101,7 +112,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - RentACar - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - RentACar
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
