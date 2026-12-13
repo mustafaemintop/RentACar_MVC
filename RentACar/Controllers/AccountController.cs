@@ -40,7 +40,7 @@ public class AccountController : Controller
         // İki şifre aynı olmalı
         if (model.Password != model.ConfirmPassword)
         {
-            ModelState.AddModelError("ConfirmPassword", "Şifreler eşleşmiyor.");
+            ModelState.AddModelError("ConfirmPassword", "Passwords do not match.");
         }
         if (!ModelState.IsValid)
         {
@@ -50,7 +50,7 @@ public class AccountController : Controller
         // Bu eposta ile kayıtlı kullanıcı var mı (UserName = Email olarak kaydediliyor)
         if (await _userManager.FindByNameAsync(model.Email) != null)
         {
-            ModelState.AddModelError("Email", "Bu e-posta zaten kayıtlı.");
+            ModelState.AddModelError("Email", "This email is already registered.");
             return View(model);
         }
 
@@ -59,7 +59,7 @@ public class AccountController : Controller
         if (!result.Succeeded)
         {
             // Identitynin şifre kuralları sağlanmadıysa kayıt oluşmaz
-            ModelState.AddModelError("Password", "Şifre en az 6 karakter olmalı ve büyük harf, küçük harf, rakam ve sembol içermeli.");
+            ModelState.AddModelError("Password", "Password must be at least 6 characters and contain an uppercase letter, a lowercase letter, a digit and a symbol.");
             return View(model);
         }
 
@@ -72,7 +72,7 @@ public class AccountController : Controller
 
         // Kayıttan sonra otomatik giriş
         await _signInManager.PasswordSignInAsync(model.Email, model.Password, false, lockoutOnFailure: false);
-        TempData["Success"] = "Kayıt başarılı, hoş geldiniz!";
+        TempData["Success"] = "Registration successful, welcome!";
         return RedirectToAction("Index", "Home");
     }
 
@@ -99,7 +99,7 @@ public class AccountController : Controller
         var result = await _signInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
         if (!result.Succeeded)
         {
-            ModelState.AddModelError(string.Empty, "E-posta veya şifre hatalı.");
+            ModelState.AddModelError(string.Empty, "Invalid email or password.");
             return View(model);
         }
 
@@ -165,7 +165,7 @@ public class AccountController : Controller
         profile.LicenseYear = model.LicenseYear;
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Profiliniz güncellendi.";
+        TempData["Success"] = "Your profile has been updated.";
         return RedirectToAction(nameof(Profile));
     }
 

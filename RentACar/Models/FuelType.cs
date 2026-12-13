@@ -7,8 +7,8 @@ public class FuelType
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Yakıt türü adı zorunludur.")]
-    [StringLength(30, ErrorMessage = "Yakıt türü en fazla 30 karakter olabilir.")]
+    [Required(ErrorMessage = "Fuel type name is required.")]
+    [StringLength(30, ErrorMessage = "Fuel type can be at most 30 characters.")]
     public string Name { get; set; } = string.Empty;
 
     public List<Car> Cars { get; set; } = new();

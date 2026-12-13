@@ -19,7 +19,7 @@ public class Rental
     public string UserId { get; set; } = string.Empty;
     public string UserEmail { get; set; } = string.Empty;
 
-    [Range(1, 30, ErrorMessage = "1 ile 30 gün arasında olmalı.")]
+    [Range(1, 30, ErrorMessage = "Must be between 1 and 30 days.")]
     public int Days { get; set; }
 
     // Formdan alınmaz backend'de Days * DailyPrice olarak hesaplanır

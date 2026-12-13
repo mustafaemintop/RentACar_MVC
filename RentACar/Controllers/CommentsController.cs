@@ -29,7 +29,7 @@ public class CommentsController : Controller
     {
         if (!ModelState.IsValid)
         {
-            TempData["Error"] = "Yorum 2-500 karakter olmalı.";
+            TempData["Error"] = "Comment must be between 2 and 500 characters.";
             return RedirectToAction("Details", "Cars", new { id = vm.CarId });
         }
 
@@ -51,7 +51,7 @@ public class CommentsController : Controller
         _context.Comments.Add(comment);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Yorumunuz eklendi.";
+        TempData["Success"] = "Your comment has been added.";
         return RedirectToAction("Details", "Cars", new { id = car.Id });
     }
 
@@ -106,7 +106,7 @@ public class CommentsController : Controller
         comment.UpdatedAt = DateTime.Now;
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Yorumunuz güncellendi.";
+        TempData["Success"] = "Your comment has been updated.";
         return RedirectToAction("Details", "Cars", new { id = comment.CarId });
     }
 
@@ -151,7 +151,7 @@ public class CommentsController : Controller
         _context.Comments.Remove(comment);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Yorum silindi.";
+        TempData["Success"] = "Comment deleted.";
         return RedirectToAction("Details", "Cars", new { id = carId });
     }
 }

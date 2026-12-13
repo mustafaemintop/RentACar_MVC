@@ -57,7 +57,7 @@ public class HomeController : Controller
         _context.ContactMessages.Add(contactMessage);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Mesajınız gönderildi, teşekkür ederiz.";
+        TempData["Success"] = "Your message has been sent, thank you.";
         return RedirectToAction(nameof(Contact));
     }
 
@@ -89,7 +89,7 @@ public class HomeController : Controller
         _context.ContactMessages.Remove(message);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Mesaj silindi.";
+        TempData["Success"] = "Message deleted.";
         return RedirectToAction(nameof(Messages));
     }
 

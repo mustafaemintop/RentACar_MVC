@@ -1,10 +1,10 @@
 @model ContactMessage
 @{
-    ViewData["Title"] = "İletişim";
+    ViewData["Title"] = "Contact";
 }
 
-<h2>İletişim</h2>
-<p class="text-muted">Soru ve önerilerinizi bize yazın.</p>
+<h2>Contact</h2>
+<p class="text-muted">Send us your questions and suggestions.</p>
 
 <div class="row">
     <div class="col-md-6">
@@ -12,24 +12,24 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="mb-3">
-                <label class="form-label">Ad Soyad</label>
+                <label class="form-label">Full Name</label>
                 <input asp-for="Name" class="form-control" />
                 <span asp-validation-for="Name" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">E-posta</label>
+                <label class="form-label">Email</label>
                 <input asp-for="Email" class="form-control" />
                 <span asp-validation-for="Email" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Mesaj</label>
+                <label class="form-label">Message</label>
                 <textarea asp-for="Message" class="form-control" rows="5"></textarea>
                 <span asp-validation-for="Message" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary">Gönder</button>
+            <button type="submit" class="btn btn-primary">Send</button>
         </form>
     </div>
 </div>

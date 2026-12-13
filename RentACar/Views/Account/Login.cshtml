@@ -1,9 +1,9 @@
 @model LoginViewModel
 @{
-    ViewData["Title"] = "Giriş Yap";
+    ViewData["Title"] = "Log In";
 }
 
-<h2>Giriş Yap</h2>
+<h2>Log In</h2>
 
 <div class="row">
     <div class="col-md-4">
@@ -11,23 +11,23 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="mb-3">
-                <label class="form-label">E-posta</label>
+                <label class="form-label">Email</label>
                 <input asp-for="Email" class="form-control" />
                 <span asp-validation-for="Email" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Şifre</label>
+                <label class="form-label">Password</label>
                 <input asp-for="Password" type="password" class="form-control" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
 
             <div class="mb-3 form-check">
                 <input asp-for="RememberMe" class="form-check-input" />
-                <label class="form-check-label">Beni hatırla</label>
+                <label class="form-check-label">Remember me</label>
             </div>
 
-            <button type="submit" class="btn btn-primary">Giriş Yap</button>
+            <button type="submit" class="btn btn-primary">Log In</button>
         </form>
     </div>
 </div>

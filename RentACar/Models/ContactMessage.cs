@@ -7,16 +7,16 @@ public class ContactMessage
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Ad soyad zorunludur.")]
-    [StringLength(100, ErrorMessage = "Ad soyad en fazla 100 karakter olabilir.")]
+    [Required(ErrorMessage = "Full name is required.")]
+    [StringLength(100, ErrorMessage = "Full name can be at most 100 characters.")]
     public string Name { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "E-posta zorunludur.")]
-    [EmailAddress(ErrorMessage = "Geçerli bir e-posta girin.")]
+    [Required(ErrorMessage = "Email is required.")]
+    [EmailAddress(ErrorMessage = "Enter a valid email address.")]
     public string Email { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Mesaj boş olamaz.")]
-    [StringLength(1000, MinimumLength = 10, ErrorMessage = "Mesaj 10-1000 karakter olmalı.")]
+    [Required(ErrorMessage = "Message cannot be empty.")]
+    [StringLength(1000, MinimumLength = 10, ErrorMessage = "Message must be between 10 and 1000 characters.")]
     public string Message { get; set; } = string.Empty;
 
     // Formdan değil kaydedilirken DateTime.Now ile doldurulur

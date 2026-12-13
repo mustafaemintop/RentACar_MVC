@@ -1,23 +1,23 @@
 @model List<Brand>
 @{
-    ViewData["Title"] = "Markalar";
+    ViewData["Title"] = "Brands";
 }
 
-<h2>Markalar</h2>
+<h2>Brands</h2>
 
-<p><a asp-action="Create" class="btn btn-primary">+ Yeni Marka</a></p>
+<p><a asp-action="Create" class="btn btn-primary">+ New Brand</a></p>
 
 @if (Model.Count == 0)
 {
-    <p>Henüz marka yok.</p>
+    <p>No brands yet.</p>
 }
 else
 {
     <table class="table table-striped">
         <thead>
             <tr>
-                <th>Marka</th>
-                <th>İlan Sayısı</th>
+                <th>Brand</th>
+                <th>Listings</th>
                 <th></th>
             </tr>
         </thead>
@@ -28,8 +28,8 @@ else
                     <td>@brand.Name</td>
                     <td>@brand.Cars.Count</td>
                     <td>
-                        <a asp-action="Edit" asp-route-id="@brand.Id" class="btn btn-sm btn-warning">Düzenle</a>
-                        <a asp-action="Delete" asp-route-id="@brand.Id" class="btn btn-sm btn-danger">Sil</a>
+                        <a asp-action="Edit" asp-route-id="@brand.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@brand.Id" class="btn btn-sm btn-danger">Delete</a>
                     </td>
                 </tr>
             }

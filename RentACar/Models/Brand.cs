@@ -7,8 +7,8 @@ public class Brand
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Marka adı zorunludur.")]
-    [StringLength(50, ErrorMessage = "Marka adı en fazla 50 karakter olabilir.")]
+    [Required(ErrorMessage = "Brand name is required.")]
+    [StringLength(50, ErrorMessage = "Brand name can be at most 50 characters.")]
     public string Name { get; set; } = string.Empty;
 
     public List<Car> Cars { get; set; } = new();

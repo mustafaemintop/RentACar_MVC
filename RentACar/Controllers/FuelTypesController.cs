@@ -44,7 +44,7 @@ public class FuelTypesController : Controller
     {
         if (await _context.FuelTypes.AnyAsync(x => x.Name == fuelType.Name))
         {
-            ModelState.AddModelError("Name", "Bu yakıt türü zaten kayıtlı.");
+            ModelState.AddModelError("Name", "This fuel type already exists.");
         }
 
         if (!ModelState.IsValid)
@@ -55,7 +55,7 @@ public class FuelTypesController : Controller
         _context.FuelTypes.Add(fuelType);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Yakıt türü eklendi.";
+        TempData["Success"] = "Fuel type added.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -85,7 +85,7 @@ public class FuelTypesController : Controller
 
         if (await _context.FuelTypes.AnyAsync(x => x.Name == fuelType.Name && x.Id != fuelType.Id))
         {
-            ModelState.AddModelError("Name", "Bu yakıt türü zaten kayıtlı.");
+            ModelState.AddModelError("Name", "This fuel type already exists.");
         }
 
         if (!ModelState.IsValid)
@@ -102,7 +102,7 @@ public class FuelTypesController : Controller
         existing.Name = fuelType.Name;
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Yakıt türü güncellendi.";
+        TempData["Success"] = "Fuel type updated.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -135,14 +135,14 @@ public class FuelTypesController : Controller
 
         if (await _context.Cars.AnyAsync(c => c.FuelTypeId == id))
         {
-            TempData["Error"] = "Bu yakıt türüne ait ilanlar var, önce onları silin.";
+            TempData["Error"] = "There are listings for this fuel type, delete them first.";
             return RedirectToAction(nameof(Index));
         }
 
         _context.FuelTypes.Remove(fuelType);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Yakıt türü silindi.";
+        TempData["Success"] = "Fuel type deleted.";
         return RedirectToAction(nameof(Index));
     }
 }

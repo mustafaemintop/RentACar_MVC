@@ -1,38 +1,38 @@
 @model ProfileViewModel
 @{
-    ViewData["Title"] = "Profilim";
+    ViewData["Title"] = "My Profile";
 }
 
-<h2>Profilim</h2>
+<h2>My Profile</h2>
 
 <div class="row">
     <div class="col-md-4">
         @* Ad soyad Claim'den (cookie), e-posta Identity'den okunur. *@
-        <p><strong>Ad Soyad:</strong> @User.FindFirstValue("FullName")</p>
-        <p><strong>E-posta:</strong> @User.Identity!.Name</p>
+        <p><strong>Full Name:</strong> @User.FindFirstValue("FullName")</p>
+        <p><strong>Email:</strong> @User.Identity!.Name</p>
 
         <form asp-action="Profile" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="mb-3">
-                <label class="form-label">Telefon (İsteğe bağlı)</label>
+                <label class="form-label">Phone (optional)</label>
                 <input asp-for="Phone" class="form-control" placeholder="05xxxxxxxxx" />
                 <span asp-validation-for="Phone" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Şehir (İsteğe bağlı)</label>
+                <label class="form-label">City (optional)</label>
                 <input asp-for="City" class="form-control" />
                 <span asp-validation-for="City" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Ehliyet Alma Yılı (İsteğe bağlı)</label>
+                <label class="form-label">Driving License Year (optional)</label>
                 <input asp-for="LicenseYear" class="form-control" />
                 <span asp-validation-for="LicenseYear" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <button type="submit" class="btn btn-primary">Save</button>
         </form>
     </div>
 </div>

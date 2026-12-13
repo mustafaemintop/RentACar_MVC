@@ -1,9 +1,9 @@
 @model Car
 @{
-    ViewData["Title"] = "İlan Ver";
+    ViewData["Title"] = "Add Listing";
 }
 
-<h2>İlan Ver</h2>
+<h2>Add Listing</h2>
 
 <div class="row">
     <div class="col-md-6">
@@ -11,9 +11,9 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="mb-3">
-                <label class="form-label">Marka</label>
-                <select asp-for="BrandId" asp-items="ViewBag.Brands" class="form-select" data-val-required="Lütfen bir marka seçin.">
-                    <option value="">-- Marka seçin --</option>
+                <label class="form-label">Brand</label>
+                <select asp-for="BrandId" asp-items="ViewBag.Brands" class="form-select" data-val-required="Please select a brand.">
+                    <option value="">-- Select a brand --</option>
                 </select>
                 <span asp-validation-for="BrandId" class="text-danger"></span>
             </div>
@@ -23,47 +23,47 @@
                 <span asp-validation-for="ModelName" class="text-danger"></span>
             </div>
             <div class="mb-3">
-                <label class="form-label">Yıl</label>
-                <input asp-for="Year" class="form-control" data-val-required="Yıl zorunludur." />
+                <label class="form-label">Year</label>
+                <input asp-for="Year" class="form-control" data-val-required="Year is required." />
                 <span asp-validation-for="Year" class="text-danger"></span>
             </div>
             <div class="mb-3">
-                <label class="form-label">Kilometre</label>
-                <input asp-for="Mileage" class="form-control" data-val-required="Kilometre zorunludur." />
+                <label class="form-label">Mileage</label>
+                <input asp-for="Mileage" class="form-control" data-val-required="Mileage is required." />
                 <span asp-validation-for="Mileage" class="text-danger"></span>
             </div>
             <div class="mb-3">
-                <label class="form-label">Günlük Fiyat (₺)</label>
-                <input asp-for="DailyPrice" class="form-control" data-val-required="Günlük fiyat zorunludur." />
+                <label class="form-label">Daily Price (₺)</label>
+                <input asp-for="DailyPrice" class="form-control" data-val-required="Daily price is required." />
                 <span asp-validation-for="DailyPrice" class="text-danger"></span>
             </div>
             <div class="mb-3">
-                <label class="form-label">Yakıt Türü</label>
-                <select asp-for="FuelTypeId" asp-items="ViewBag.FuelTypes" class="form-select" data-val-required="Lütfen bir yakıt türü seçin.">
-                    <option value="">-- Yakıt türü seçin --</option>
+                <label class="form-label">Fuel Type</label>
+                <select asp-for="FuelTypeId" asp-items="ViewBag.FuelTypes" class="form-select" data-val-required="Please select a fuel type.">
+                    <option value="">-- Select a fuel type --</option>
                 </select>
                 <span asp-validation-for="FuelTypeId" class="text-danger"></span>
             </div>
             <div class="mb-3">
-                <label class="form-label">Motor Gücü</label>
-                <small class="text-muted">(İsteğe bağlı — boş bırakılırsa 'Belirtilmedi' görünür)</small>
+                <label class="form-label">Engine Power</label>
+                <small class="text-muted">(Optional — shown as 'Not specified' if left empty)</small>
                 <input asp-for="EnginePower" class="form-control" />
                 <span asp-validation-for="EnginePower" class="text-danger"></span>
             </div>
             <div class="mb-3">
-                <label class="form-label">Stok Adedi</label>
-                <input asp-for="StockCount" class="form-control" data-val-required="Stok adedi zorunludur." />
+                <label class="form-label">Stock</label>
+                <input asp-for="StockCount" class="form-control" data-val-required="Stock is required." />
                 <span asp-validation-for="StockCount" class="text-danger"></span>
             </div>
             <div class="mb-3">
-                <label class="form-label">Görsel URL</label>
-                <small class="text-muted">(İsteğe bağlı)</small>
+                <label class="form-label">Image URL</label>
+                <small class="text-muted">(Optional)</small>
                 <input asp-for="ImageUrl" class="form-control" />
                 <span asp-validation-for="ImageUrl" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary">Kaydet</button>
-            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
         </form>
     </div>
 </div>

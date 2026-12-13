@@ -25,8 +25,8 @@ public static class DbSeeder
         }
 
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
-        await CreateUserAsync(userManager, "admin@rentacar.com", "Admin123!", "Sistem Yöneticisi", "Admin");
-        await CreateUserAsync(userManager, "user@rentacar.com", "User123!", "Deneme Kullanıcısı", "User");
+        await CreateUserAsync(userManager, "admin@rentacar.com", "Admin123!", "System Administrator", "Admin");
+        await CreateUserAsync(userManager, "user@rentacar.com", "User123!", "Test User", "User");
     }
 
     // Kullanıcı yoksa oluşturur rolünü atar ve ad soyadını "FullName" claimi olarak ekler

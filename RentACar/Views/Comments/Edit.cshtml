@@ -1,9 +1,9 @@
 @model CommentFormViewModel
 @{
-    ViewData["Title"] = "Yorumu Düzenle";
+    ViewData["Title"] = "Edit Comment";
 }
 
-<h2>Yorumu Düzenle</h2>
+<h2>Edit Comment</h2>
 
 <div class="row">
     <div class="col-md-6">
@@ -13,13 +13,13 @@
             <input type="hidden" asp-for="CarId" />
 
             <div class="mb-3">
-                <label class="form-label">Yorum</label>
+                <label class="form-label">Comment</label>
                 <textarea asp-for="Content" class="form-control"></textarea>
                 <span asp-validation-for="Content" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary">Kaydet</button>
-            <a asp-controller="Cars" asp-action="Details" asp-route-id="@Model.CarId" class="btn btn-secondary">Vazgeç</a>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-controller="Cars" asp-action="Details" asp-route-id="@Model.CarId" class="btn btn-secondary">Cancel</a>
         </form>
     </div>
 </div>

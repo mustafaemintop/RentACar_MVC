@@ -1,42 +1,42 @@
 @model CarListViewModel
 @{
-    ViewData["Title"] = "Tüm İlanlar";
+    ViewData["Title"] = "All Listings";
 }
 
-<h2>Tüm İlanlar</h2>
-<p class="text-muted">Sayfa @Model.CurrentPage / @Model.TotalPages · Bu sayfada @Model.Cars.Count ilan listeleniyor</p>
+<h2>All Listings</h2>
+<p class="text-muted">Page @Model.CurrentPage / @Model.TotalPages · Showing @Model.Cars.Count listing(s) on this page</p>
 
 @* Filtre formu GET ile gönderilir, böylece filtreler URL'de görünür ve paylaşılabilir. *@
 <form asp-action="Index" method="get" class="row g-2 align-items-end mb-4">
     <div class="col-md-2">
-        <label class="form-label">En Az Fiyat (₺)</label>
+        <label class="form-label">Min Price (₺)</label>
         <input type="number" name="minPrice" value="@ViewBag.MinPrice" min="0" class="form-control" />
     </div>
     <div class="col-md-2">
-        <label class="form-label">En Çok Fiyat (₺)</label>
+        <label class="form-label">Max Price (₺)</label>
         <input type="number" name="maxPrice" value="@ViewBag.MaxPrice" min="0" class="form-control" />
     </div>
     <div class="col-md-3">
-        <label class="form-label">Marka</label>
+        <label class="form-label">Brand</label>
         <select name="brandId" asp-items="ViewBag.Brands" class="form-select">
-            <option value="">Tümü</option>
+            <option value="">All</option>
         </select>
     </div>
     <div class="col-md-3">
-        <label class="form-label">Yakıt Türü</label>
+        <label class="form-label">Fuel Type</label>
         <select name="fuelTypeId" asp-items="ViewBag.FuelTypes" class="form-select">
-            <option value="">Tümü</option>
+            <option value="">All</option>
         </select>
     </div>
     <div class="col-md-2">
-        <button type="submit" class="btn btn-primary">Filtrele</button>
-        <a asp-action="Index" class="btn btn-outline-secondary">Temizle</a>
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
     </div>
 </form>
 
 @if (Model.Cars.Count == 0)
 {
-    <p>Filtrelere uygun ilan bulunamadı.</p>
+    <p>No listings match your filters.</p>
 }
 
 <div class="row">
@@ -52,16 +52,16 @@
                     <h5 class="card-title">@car.Brand!.Name @car.ModelName</h5>
                     @if (car.StockCount == 0)
                     {
-                        <span class="badge bg-danger">Stokta Yok</span>
+                        <span class="badge bg-danger">Out of Stock</span>
                     }
                     else
                     {
-                        <span class="badge bg-success">Kalan: @car.StockCount adet</span>
+                        <span class="badge bg-success">@car.StockCount left</span>
                     }
                     <p class="card-text mt-2 mb-1">@car.Year · @car.Mileage km · @car.FuelType!.Name</p>
-                    <p class="card-text mb-1">Motor gücü: @(car.EnginePower ?? "Belirtilmedi")</p>
-                    <p class="card-text"><strong>@car.DailyPrice ₺ / gün</strong></p>
-                    <a asp-action="Details" asp-route-id="@car.Id" class="btn btn-primary">İncele</a>
+                    <p class="card-text mb-1">Engine power: @(car.EnginePower ?? "Not specified")</p>
+                    <p class="card-text"><strong>@car.DailyPrice ₺ / day</strong></p>
+                    <a asp-action="Details" asp-route-id="@car.Id" class="btn btn-primary">View</a>
                 </div>
             </div>
         </div>

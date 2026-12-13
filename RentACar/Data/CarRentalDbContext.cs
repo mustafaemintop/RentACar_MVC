@@ -70,16 +70,16 @@ public class CarRentalDbContext : DbContext
         );
 
         modelBuilder.Entity<FuelType>().HasData(
-            new FuelType { Id = 1, Name = "Benzin" },
-            new FuelType { Id = 2, Name = "Dizel" },
-            new FuelType { Id = 3, Name = "Hibrit" },
-            new FuelType { Id = 4, Name = "Elektrik" }
+            new FuelType { Id = 1, Name = "Petrol" },
+            new FuelType { Id = 2, Name = "Diesel" },
+            new FuelType { Id = 3, Name = "Hybrid" },
+            new FuelType { Id = 4, Name = "Electric" }
         );
 
         modelBuilder.Entity<Location>().HasData(
-            new Location { Id = 1, Name = "Adapazarı Şubesi", City = "Sakarya" },
-            new Location { Id = 2, Name = "Kadıköy Şubesi", City = "İstanbul" },
-            new Location { Id = 3, Name = "Çankaya Şubesi", City = "Ankara" }
+            new Location { Id = 1, Name = "Adapazarı Branch", City = "Sakarya" },
+            new Location { Id = 2, Name = "Kadıköy Branch", City = "İstanbul" },
+            new Location { Id = 3, Name = "Çankaya Branch", City = "Ankara" }
         );
 
         // 12 araç: 10'arlı sayfalamada 2. sayfa görünsün diye

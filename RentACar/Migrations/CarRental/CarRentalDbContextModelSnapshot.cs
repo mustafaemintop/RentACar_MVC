@@ -329,22 +329,22 @@ namespace RentACar.Migrations.CarRental
                         new
                         {
                             Id = 1,
-                            Name = "Benzin"
+                            Name = "Petrol"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Dizel"
+                            Name = "Diesel"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Hibrit"
+                            Name = "Hybrid"
                         },
                         new
                         {
                             Id = 4,
-                            Name = "Elektrik"
+                            Name = "Electric"
                         });
                 });
 
@@ -377,19 +377,19 @@ namespace RentACar.Migrations.CarRental
                         {
                             Id = 1,
                             City = "Sakarya",
-                            Name = "Adapazarı Şubesi"
+                            Name = "Adapazarı Branch"
                         },
                         new
                         {
                             Id = 2,
                             City = "İstanbul",
-                            Name = "Kadıköy Şubesi"
+                            Name = "Kadıköy Branch"
                         },
                         new
                         {
                             Id = 3,
                             City = "Ankara",
-                            Name = "Çankaya Şubesi"
+                            Name = "Çankaya Branch"
                         });
                 });
 

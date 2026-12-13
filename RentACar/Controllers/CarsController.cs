@@ -134,7 +134,7 @@ public class CarsController : Controller
         _context.Cars.Add(car);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "İlan eklendi.";
+        TempData["Success"] = "Listing added.";
         return RedirectToAction(nameof(Details), new { id = car.Id });
     }
 
@@ -188,7 +188,7 @@ public class CarsController : Controller
         existing.ImageUrl = car.ImageUrl;
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "İlan güncellendi.";
+        TempData["Success"] = "Listing updated.";
         return RedirectToAction(nameof(Details), new { id = existing.Id });
     }
 
@@ -227,14 +227,14 @@ public class CarsController : Controller
         // Sil butonu gizli olsa da URLye doğrudan POST atılabilir bu yüzden tekrar kontrol edilir
         if (await _context.Rentals.AnyAsync(r => r.CarId == id))
         {
-            TempData["Error"] = "Bu ilanın kiralama geçmişi var, silinemez. Yayından kaldırmak için stoğu 0 yapın.";
+            TempData["Error"] = "This listing has rental history and cannot be deleted. Set the stock to 0 to take it off the market.";
             return RedirectToAction(nameof(Details), new { id });
         }
 
         _context.Cars.Remove(car);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "İlan silindi.";
+        TempData["Success"] = "Listing deleted.";
         return RedirectToAction(nameof(Index));
     }
 

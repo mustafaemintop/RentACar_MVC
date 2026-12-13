@@ -1,23 +1,23 @@
 @model List<FuelType>
 @{
-    ViewData["Title"] = "Yakıt Türleri";
+    ViewData["Title"] = "Fuel Types";
 }
 
-<h2>Yakıt Türleri</h2>
+<h2>Fuel Types</h2>
 
-<p><a asp-action="Create" class="btn btn-primary">+ Yeni Yakıt Türü</a></p>
+<p><a asp-action="Create" class="btn btn-primary">+ New Fuel Type</a></p>
 
 @if (Model.Count == 0)
 {
-    <p>Henüz yakıt türü yok.</p>
+    <p>No fuel types yet.</p>
 }
 else
 {
     <table class="table table-striped">
         <thead>
             <tr>
-                <th>Yakıt Türü</th>
-                <th>İlan Sayısı</th>
+                <th>Fuel Type</th>
+                <th>Listings</th>
                 <th></th>
             </tr>
         </thead>
@@ -28,8 +28,8 @@ else
                     <td>@fuelType.Name</td>
                     <td>@fuelType.Cars.Count</td>
                     <td>
-                        <a asp-action="Edit" asp-route-id="@fuelType.Id" class="btn btn-sm btn-warning">Düzenle</a>
-                        <a asp-action="Delete" asp-route-id="@fuelType.Id" class="btn btn-sm btn-danger">Sil</a>
+                        <a asp-action="Edit" asp-route-id="@fuelType.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@fuelType.Id" class="btn btn-sm btn-danger">Delete</a>
                     </td>
                 </tr>
             }

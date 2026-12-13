@@ -12,12 +12,12 @@ public class UserProfile
     // Formdan değil giriş yapan kullanıcıdan alınır
     public string UserId { get; set; } = string.Empty;
 
-    [RegularExpression(@"^\d{11}$", ErrorMessage = "Telefon 11 haneli olmalı.")]
+    [RegularExpression(@"^\d{11}$", ErrorMessage = "Phone number must be 11 digits.")]
     public string? Phone { get; set; }
 
-    [StringLength(50, ErrorMessage = "Şehir en fazla 50 karakter olabilir.")]
+    [StringLength(50, ErrorMessage = "City can be at most 50 characters.")]
     public string? City { get; set; }
 
-    [Range(1950, 2026, ErrorMessage = "Ehliyet yılı 1950-2026 arasında olmalı.")]
+    [Range(1950, 2026, ErrorMessage = "License year must be between 1950 and 2026.")]
     public int? LicenseYear { get; set; }
 }

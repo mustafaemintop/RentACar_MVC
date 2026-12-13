@@ -5,17 +5,17 @@ namespace RentACar.ViewModels;
 // Kayıt formunun modeli (View ile Controller arasındaki aracı sınıf)
 public class RegisterViewModel
 {
-    [Required(ErrorMessage = "Ad soyad zorunludur.")]
-    [StringLength(100, ErrorMessage = "Ad soyad en fazla 100 karakter olabilir.")]
+    [Required(ErrorMessage = "Full name is required.")]
+    [StringLength(100, ErrorMessage = "Full name can be at most 100 characters.")]
     public string FullName { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "E-posta zorunludur.")]
-    [EmailAddress(ErrorMessage = "Geçerli bir e-posta girin.")]
+    [Required(ErrorMessage = "Email is required.")]
+    [EmailAddress(ErrorMessage = "Enter a valid email address.")]
     public string Email { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Şifre zorunludur.")]
+    [Required(ErrorMessage = "Password is required.")]
     public string Password { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Şifre tekrarı zorunludur.")]
+    [Required(ErrorMessage = "Password confirmation is required.")]
     public string ConfirmPassword { get; set; } = string.Empty;
 }

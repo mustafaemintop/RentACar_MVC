@@ -17,52 +17,52 @@
     }
     <div class="col-md-7">
         <table class="table">
-            <tr><th>Marka</th><td>@Model.Brand.Name</td></tr>
+            <tr><th>Brand</th><td>@Model.Brand.Name</td></tr>
             <tr><th>Model</th><td>@Model.ModelName</td></tr>
-            <tr><th>Yıl</th><td>@Model.Year</td></tr>
-            <tr><th>Kilometre</th><td>@Model.Mileage km</td></tr>
-            <tr><th>Yakıt Türü</th><td>@Model.FuelType!.Name</td></tr>
-            <tr><th>Motor Gücü</th><td>@(Model.EnginePower ?? "Belirtilmedi")</td></tr>
-            <tr><th>Günlük Fiyat</th><td>@Model.DailyPrice ₺</td></tr>
-            <tr><th>Stok Adedi</th><td>@Model.StockCount</td></tr>
+            <tr><th>Year</th><td>@Model.Year</td></tr>
+            <tr><th>Mileage</th><td>@Model.Mileage km</td></tr>
+            <tr><th>Fuel Type</th><td>@Model.FuelType!.Name</td></tr>
+            <tr><th>Engine Power</th><td>@(Model.EnginePower ?? "Not specified")</td></tr>
+            <tr><th>Daily Price</th><td>@Model.DailyPrice ₺</td></tr>
+            <tr><th>Stock</th><td>@Model.StockCount</td></tr>
         </table>
 
         @if (Model.StockCount == 0)
         {
-            <button class="btn btn-secondary" disabled>Stokta Yok</button>
+            <button class="btn btn-secondary" disabled>Out of Stock</button>
         }
         else if (!isAdmin)
         {
-            <a asp-controller="Rentals" asp-action="Create" asp-route-carId="@Model.Id" class="btn btn-primary">Kirala</a>
+            <a asp-controller="Rentals" asp-action="Create" asp-route-carId="@Model.Id" class="btn btn-primary">Rent</a>
         }
 
         @if (isAdmin)
         {
-            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">İlanı Düzenle</a>
-            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">İlanı Sil</a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit Listing</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete Listing</a>
         }
     </div>
 </div>
 
 <section id="yorumlar" class="mt-4">
-    <h4>Yorumlar</h4>
+    <h4>Comments</h4>
 
     @if (User.Identity!.IsAuthenticated)
     {
         <form asp-controller="Comments" asp-action="Create" method="post" class="mb-4">
             <input type="hidden" name="CarId" value="@Model.Id" />
             <textarea name="Content" class="form-control mb-2" required minlength="2" maxlength="500"></textarea>
-            <button type="submit" class="btn btn-primary">Yorum Yap</button>
+            <button type="submit" class="btn btn-primary">Post Comment</button>
         </form>
     }
     else
     {
-        <p>Yorum yazmak için <a asp-controller="Account" asp-action="Login">giriş yapın</a>.</p>
+        <p>To write a comment, please <a asp-controller="Account" asp-action="Login">log in</a>.</p>
     }
 
     @if (Model.Comments.Count == 0)
     {
-        <p class="text-muted">Henüz yorum yapılmamış.</p>
+        <p class="text-muted">No comments yet.</p>
     }
 
     @foreach (var comment in Model.Comments.OrderByDescending(c => c.CreatedAt))
@@ -74,7 +74,7 @@
                     <span class="text-muted small">@comment.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
                     @if (comment.UpdatedAt != null)
                     {
-                        <span class="text-muted small">(düzenlendi)</span>
+                        <span class="text-muted small">(edited)</span>
                     }
                 </p>
                 <p class="mb-2">@comment.Content</p>
@@ -82,12 +82,12 @@
                 @* Sahibi düzenleyip silebilir; Admin başkasının yorumunu sadece silebilir. *@
                 @if (comment.UserId == currentUserId)
                 {
-                    <a asp-controller="Comments" asp-action="Edit" asp-route-id="@comment.Id" class="btn btn-sm btn-warning">Düzenle</a>
-                    <a asp-controller="Comments" asp-action="Delete" asp-route-id="@comment.Id" class="btn btn-sm btn-danger">Sil</a>
+                    <a asp-controller="Comments" asp-action="Edit" asp-route-id="@comment.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-controller="Comments" asp-action="Delete" asp-route-id="@comment.Id" class="btn btn-sm btn-danger">Delete</a>
                 }
                 else if (isAdmin)
                 {
-                    <a asp-controller="Comments" asp-action="Delete" asp-route-id="@comment.Id" class="btn btn-sm btn-danger">Sil</a>
+                    <a asp-controller="Comments" asp-action="Delete" asp-route-id="@comment.Id" class="btn btn-sm btn-danger">Delete</a>
                 }
             </div>
         </div>

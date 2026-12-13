@@ -44,7 +44,7 @@ public class BrandsController : Controller
     {
         if (await _context.Brands.AnyAsync(x => x.Name == brand.Name))
         {
-            ModelState.AddModelError("Name", "Bu marka zaten kayıtlı.");
+            ModelState.AddModelError("Name", "This brand already exists.");
         }
 
         if (!ModelState.IsValid)
@@ -55,7 +55,7 @@ public class BrandsController : Controller
         _context.Brands.Add(brand);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Marka eklendi.";
+        TempData["Success"] = "Brand added.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -85,7 +85,7 @@ public class BrandsController : Controller
 
         if (await _context.Brands.AnyAsync(x => x.Name == brand.Name && x.Id != brand.Id))
         {
-            ModelState.AddModelError("Name", "Bu marka zaten kayıtlı.");
+            ModelState.AddModelError("Name", "This brand already exists.");
         }
 
         if (!ModelState.IsValid)
@@ -102,7 +102,7 @@ public class BrandsController : Controller
         existing.Name = brand.Name;
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Marka güncellendi.";
+        TempData["Success"] = "Brand updated.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -135,14 +135,14 @@ public class BrandsController : Controller
 
         if (await _context.Cars.AnyAsync(c => c.BrandId == id))
         {
-            TempData["Error"] = "Bu markaya ait ilanlar var, önce onları silin.";
+            TempData["Error"] = "There are listings for this brand, delete them first.";
             return RedirectToAction(nameof(Index));
         }
 
         _context.Brands.Remove(brand);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Marka silindi.";
+        TempData["Success"] = "Brand deleted.";
         return RedirectToAction(nameof(Index));
     }
 }
