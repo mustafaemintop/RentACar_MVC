@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,12 +20,65 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
+                        @* Herkes *@
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link text-dark" asp-controller="Cars" asp-action="Index">Tüm İlanlar</a>
                         </li>
+
+                        @* Sadece User rolü *@
+                        @if (User.IsInRole("User"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Rentals" asp-action="MyRentals">Kiralamalarım</a>
+                            </li>
+                        }
+
+                        @* Sadece Admin rolü *@
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Cars" asp-action="Create">İlan Ver</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Rentals" asp-action="AdminRentals">Kiralamalar</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">Yönetim</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Brands" asp-action="Index">Markalar</a></li>
+                                    <li><a class="dropdown-item" asp-controller="FuelTypes" asp-action="Index">Yakıt Türleri</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Locations" asp-action="Index">Şubeler</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+
+                    @* Sağ taraf: giriş yapan kullanıcı bilgisi veya giriş linki *@
+                    <ul class="navbar-nav">
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link text-dark">
+                                    @User.Identity.Name
+                                    <span class="badge bg-secondary">@(User.IsInRole("Admin") ? "Admin" : "User")</span>
+                                </span>
+                            </li>
+                            <li class="nav-item">
+                                @* Çıkış POST ile yapılır, bu yüzden buton bir form içindedir. *@
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    <button type="submit" class="btn btn-link nav-link text-dark">Çıkış Yap</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>
@@ -33,6 +86,15 @@
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+            @* Controller'larda TempData["Success"] / TempData["Error"] ile gönderilen mesajlar burada gösterilir. *@
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
             @RenderBody()
         </main>
     </div>
