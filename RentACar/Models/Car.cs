@@ -29,7 +29,7 @@ public class Car
     public int FuelTypeId { get; set; }
     public FuelType? FuelType { get; set; }
 
-    // Opsiyonel alan [Required] yok Boş bırakılırsa ekranda "Belirtilmedi" yazılır
+    // opsiyonel alan [Required] yok boş bırakılırsa ekranda Belirtilmedi yazar
     [StringLength(50, ErrorMessage = "Engine power can be at most 50 characters.")]
     public string? EnginePower { get; set; }
 

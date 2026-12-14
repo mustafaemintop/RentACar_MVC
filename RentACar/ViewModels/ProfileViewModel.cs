@@ -2,8 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RentACar.ViewModels;
 
-// Profil formunun modeli UserProfile entitysi doğrudan bağlanmaz
-// çünkü UserId formdan gelmemeli (giriş yapan kullanıcıdan alınır)
+// Profil formunun modeli UserProfile entitysi direkt bağlanmıyo
+// çünkü UserId formdan gelmemeli giriş yapan kullanıcıdan alınır
 public class ProfileViewModel
 {
     [RegularExpression(@"^\d{11}$", ErrorMessage = "Phone number must be 11 digits.")]

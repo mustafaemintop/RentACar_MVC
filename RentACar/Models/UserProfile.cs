@@ -2,9 +2,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RentACar.Models;
 
-// Kullanıcının profil bilgileri (telefon, şehir, ehliyet yılı)
-// Identity tablolarıyla aynı veritabanında (CustomerAuth.db) tutulur
-// Hangi kullanıcıya ait olduğu UserId (AspNetUsers.Id) ile belirlenir
+// Kullanıcının profil bilgileri telefon şehir ehliyet yılı
+// Identity tablolarıyla aynı veritabanında tutulur (CustomerAuth.db)
+// hangi kullanıcıya ait olduğu UserId ile bulunur (AspNetUsers.Id)
 public class UserProfile
 {
     public int Id { get; set; }

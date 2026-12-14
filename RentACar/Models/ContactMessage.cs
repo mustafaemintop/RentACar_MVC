@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RentACar.Models;
 
-// İletişim formundan gönderilen mesaj Admin panelinde listelenir ve silinebilir
+// İletişim formundan gelen mesaj admin panelinde listelenir ve silinebilir
 public class ContactMessage
 {
     public int Id { get; set; }

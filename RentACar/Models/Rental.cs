@@ -22,7 +22,7 @@ public class Rental
     [Range(1, 30, ErrorMessage = "Must be between 1 and 30 days.")]
     public int Days { get; set; }
 
-    // Formdan alınmaz backend'de Days * DailyPrice olarak hesaplanır
+    // formdan alınmaz backendde Days * DailyPrice diye hesaplanır
     public int TotalPrice { get; set; }
 
     public DateTime RentalDate { get; set; }

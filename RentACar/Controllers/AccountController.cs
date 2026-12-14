@@ -9,7 +9,7 @@ using RentACar.ViewModels;
 
 namespace RentACar.Controllers;
 
-// Kayıt, giriş, çıkış, profil ve yetkisiz erişim sayfası.
+// Kayıt giriş çıkış profil ve yetkisiz erişim sayfaları
 public class AccountController : Controller
 {
     private readonly SignInManager<IdentityUser> _signInManager;
@@ -24,20 +24,18 @@ public class AccountController : Controller
         _context = context;
     }
 
-    // GET: /Account/Register
     public IActionResult Register()
     {
         return View();
     }
 
     // POST: /Account/Register
-    // Yeni kullanıcı "User" rolüyle oluşturulur ad soyad Claim olarak eklenir
-    // boş bir profil kaydı açılır ve kullanıcı otomatik giriş yapar
+    // Yeni kullanıcı User rolüyle oluşturulur ad soyad claim olarak eklenir
+    // boş bir profil kaydı açılır sonra otomatik giriş yapılır
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Register(RegisterViewModel model)
     {
-        // İki şifre aynı olmalı
         if (model.Password != model.ConfirmPassword)
         {
             ModelState.AddModelError("ConfirmPassword", "Passwords do not match.");
@@ -47,7 +45,7 @@ public class AccountController : Controller
             return View(model);
         }
 
-        // Bu eposta ile kayıtlı kullanıcı var mı (UserName = Email olarak kaydediliyor)
+        // bu epostayla kayıtlı biri var mı (UserName = Email diye kaydediliyo)
         if (await _userManager.FindByNameAsync(model.Email) != null)
         {
             ModelState.AddModelError("Email", "This email is already registered.");
@@ -58,7 +56,7 @@ public class AccountController : Controller
         var result = await _userManager.CreateAsync(user, model.Password);
         if (!result.Succeeded)
         {
-            // Identitynin şifre kuralları sağlanmadıysa kayıt oluşmaz
+            // identitynin şifre kurallarına uymazsa kayıt oluşmaz
             ModelState.AddModelError("Password", "Password must be at least 6 characters and contain an uppercase letter, a lowercase letter, a digit and a symbol.");
             return View(model);
         }
@@ -66,18 +64,17 @@ public class AccountController : Controller
         await _userManager.AddToRoleAsync(user, "User");
         await _userManager.AddClaimAsync(user, new Claim("FullName", model.FullName));
 
-        // Kullanıcının boş profilini oluştur (Profilim sayfasından doldurulur)
+        // boş profil açılıyo Profilim sayfasından doldurulacak
         _context.UserProfiles.Add(new UserProfile { UserId = user.Id });
         await _context.SaveChangesAsync();
 
-        // Kayıttan sonra otomatik giriş
         await _signInManager.PasswordSignInAsync(model.Email, model.Password, false, lockoutOnFailure: false);
         TempData["Success"] = "Registration successful, welcome!";
         return RedirectToAction("Index", "Home");
     }
 
     // GET: /Account/Login
-    // returnUrl: kullanıcı giriş gerektiren bir sayfaya gitmek isterken buraya yönlendirildiyse o sayfanın adresi
+    // returnUrl giriş isteyen bir sayfadan buraya atıldıysa o sayfanın adresi
     public IActionResult Login(string? returnUrl = null)
     {
         ViewBag.ReturnUrl = returnUrl;
@@ -95,7 +92,7 @@ public class AccountController : Controller
             return View(model);
         }
 
-        // UserName = Email olarak kaydedildiği için eposta ile giriş yapılır
+        // UserName = Email olduğu için epostayla giriş yapılıyo
         var result = await _signInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
         if (!result.Succeeded)
         {
@@ -103,7 +100,7 @@ public class AccountController : Controller
             return View(model);
         }
 
-        // Sadece kendi sitemizdeki adreslere geri dön (dış siteye yönlendirme saldırısını önler)
+        // sadece kendi sitemizdeki adreslere dön dış siteye yönlendirme saldırısını önler
         if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
         {
             return Redirect(returnUrl);
@@ -129,7 +126,7 @@ public class AccountController : Controller
         var profile = await _context.UserProfiles.FirstOrDefaultAsync(p => p.UserId == userId);
 
         var model = new ProfileViewModel();
-        // Seed ile oluşan test hesaplarının profili olmayabilir o zaman form boş gelir
+        // seed ile açılan test hesaplarının profili olmayabilir o zaman form boş gelir
         if (profile != null)
         {
             model.Phone = profile.Phone;
@@ -140,7 +137,7 @@ public class AccountController : Controller
     }
 
     // POST: /Account/Profile
-    // Profil güncellenir kullanıcı sadece kendi profilini değiştirebilir (UserId formdan alınmaz)
+    // Profil güncellenir kullanıcı sadece kendi profilini değiştirebilir UserId formdan alınmaz
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize]
@@ -159,7 +156,7 @@ public class AccountController : Controller
             _context.UserProfiles.Add(profile);
         }
 
-        // Kayıt veritabanından çekilip alanlar tek tek güncellenir
+        // kayıt dbden çekilip alanlar tek tek güncelleniyo
         profile.Phone = model.Phone;
         profile.City = model.City;
         profile.LicenseYear = model.LicenseYear;
@@ -170,7 +167,7 @@ public class AccountController : Controller
     }
 
     // GET: /Account/AccessDenied
-    // Giriş yapmış ama yetkisi olmayan kullanıcı (403) buraya yönlendirilir
+    // giriş yapmış ama yetkisi olmayan kullanıcı (403) buraya düşer
     public IActionResult AccessDenied()
     {
         return View();

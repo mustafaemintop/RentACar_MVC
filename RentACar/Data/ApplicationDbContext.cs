@@ -4,9 +4,9 @@ using RentACar.Models;
 
 namespace RentACar.Data;
 
-// 1. VERİTABANI (CustomerAuth.db): Kullanıcı ve rol tabloları (AspNetUsers, AspNetRoles...)
-// ve müşteriyle ilgili tablolar (profil, iletişim mesajları)
-// Müşteri bilgileri iş verisinden (araç ve kiralama) tamamen ayrı tutulur
+// 1.veritabanı CustomerAuth.db kullanıcı ve rol tabloları (AspNetUsers AspNetRoles vs)
+// bir de müşteriyle ilgili tablolar profil ve iletişim mesajları
+// müşteri bilgileri iş verisinden (araç kiralama) tamamen ayrı tutuluyor
 public class ApplicationDbContext : IdentityDbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }

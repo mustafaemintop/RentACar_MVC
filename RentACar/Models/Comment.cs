@@ -3,8 +3,8 @@ using System.ComponentModel.DataAnnotations;
 namespace RentACar.Models;
 
 // İlana yazılan yorum
-// Kullanıcılar ayrı veritabanında (CustomerAuth.db) olduğu için FK kurulamaz
-// yorum sahibi UserId ve UserEmail ile (kod tarafında) eşleştirilir
+// kullanıcılar ayrı veritabanında (CustomerAuth.db) olduğu için FK kurulamıyo
+// yorum sahibi UserId ve UserEmail ile kod tarafında eşleştirilir
 public class Comment
 {
     public int Id { get; set; }
