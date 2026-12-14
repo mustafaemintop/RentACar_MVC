@@ -1,45 +1,108 @@
 @model List<Car>
 @{
     ViewData["Title"] = "Home";
+    ViewData["IsHeroPage"] = true;
 }
 
-<h2>Low Stock Cars</h2>
-<p class="text-muted">Rent before they are gone. Here are the three listings with the fewest cars left.</p>
-
-@if (Model.Count == 0)
-{
-    <p>There are no cars in stock right now.</p>
-}
-
-<div class="row">
-    @* Stokta 3'ten az araç olsa da hata vermesin diye foreach ile dönülür. *@
-    @foreach (var car in Model)
-    {
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
-                @if (car.ImageUrl != null)
-                {
-                    <img src="@car.ImageUrl" class="card-img-top" alt="@car.ModelName" />
-                }
-                <div class="card-body">
-                    <h5 class="card-title">@car.Brand!.Name @car.ModelName</h5>
-                    @if (car.StockCount == 1)
-                    {
-                        <span class="badge bg-danger">Last one</span>
-                    }
-                    else
-                    {
-                        <span class="badge bg-warning text-dark">@car.StockCount left</span>
-                    }
-                    <p class="card-text mt-2">@car.Year · @car.Mileage km · @car.FuelType!.Name</p>
-                    <p class="card-text"><strong>@car.DailyPrice ₺ / day</strong></p>
-                    <a asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id" class="btn btn-primary">View</a>
-                </div>
+<section class="hero" aria-label="FOURENT fleet introduction">
+    <img class="hero-media" src="~/images/hero-sunset.jpg" alt="Driving along a coastal road at sunset" />
+    <div class="hero-content">
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <h1 class="hero-title t-display">EVERY ROUTE<br />STARTS WITH YOU</h1>
+                <a asp-controller="Cars" asp-action="Index" class="btn btn-ghost-light">Explore Models</a>
             </div>
+            <p class="hero-caption">A carefully selected fleet for simplicity, trust and a seamless driving experience.</p>
         </div>
-    }
-</div>
+    </div>
+</section>
 
-<div class="text-center mt-3">
-    <a asp-controller="Cars" asp-action="Index" class="btn btn-outline-secondary">See All Listings</a>
-</div>
+<section class="section" aria-labelledby="featured-fleet-heading">
+    <div class="container">
+        <div class="section-header t-center">
+            <span class="t-eyebrow">FEATURED FLEET</span>
+            <h2 id="featured-fleet-heading" class="t-h2">Models With Limited Availability</h2>
+            <p class="t-lead t-muted">Discover our most popular, well-maintained cars with only a few units left in the fleet.</p>
+        </div>
+
+        @if (Model == null || Model.Count == 0)
+        {
+            <div class="empty-state">
+                <span class="t-eyebrow">FLEET STATUS</span>
+                <h3 class="t-h3">There are no cars in stock right now</h3>
+                <p class="t-muted">Our fleet is updated regularly. You can browse all models in the catalogue.</p>
+                <a asp-controller="Cars" asp-action="Index" class="btn btn-outline">Browse All Models</a>
+            </div>
+        }
+        else
+        {
+            <div class="showcase-grid">
+                @foreach (var car in Model)
+                {
+                    var fullTitle = $"{car.Brand?.Name} {car.ModelName}".Trim();
+                    <article class="showcase-card">
+                        <a asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id" class="showcase-card-media">
+                            @if (!string.IsNullOrWhiteSpace(car.ImageUrl))
+                            {
+                                <img src="@car.ImageUrl" alt="@fullTitle" loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="car-placeholder" aria-hidden="true">
+                                    <span class="car-placeholder-brand">@car.Brand?.Name</span>
+                                    <strong class="car-placeholder-model">@car.ModelName</strong>
+                                    <span class="car-placeholder-meta t-num">@car.Year · @car.FuelType?.Name</span>
+                                </div>
+                            }
+                        </a>
+                        <h3 class="showcase-card-title">
+                            <a asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id">@fullTitle</a>
+                        </h3>
+                        <p class="showcase-card-meta t-num">
+                            @car.DailyPrice.ToString("N0") ₺ / day · @car.Year · @car.FuelType?.Name
+                        </p>
+                    </article>
+                }
+            </div>
+
+            <div class="section-footer t-center">
+                <a asp-controller="Cars" asp-action="Index" class="btn btn-outline">See All Models</a>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="section section--surface" aria-labelledby="experience-heading">
+    <div class="container">
+        <div class="section-header">
+            <span class="t-eyebrow">THE FOURENT APPROACH</span>
+            <h2 id="experience-heading" class="t-h2">The Calm Side of the Journey</h2>
+            <p class="t-lead t-muted">A car rental experience focused on the road alone, without complicated processes or surprise costs.</p>
+        </div>
+
+        <div class="steps-grid">
+            <article class="step-card">
+                <span class="step-num t-num">01</span>
+                <h3 class="t-h3">A Carefully Selected Fleet</h3>
+                <p class="t-muted">Every car has been serviced by an authorised service and thoroughly inspected before delivery.</p>
+            </article>
+
+            <article class="step-card">
+                <span class="step-num t-num">02</span>
+                <h3 class="t-h3">Transparent Pricing</h3>
+                <p class="t-muted">Clear daily rates with no hidden fees: the total rental price is known in advance based on the number of days you choose.</p>
+            </article>
+
+            <article class="step-card">
+                <span class="step-num t-num">03</span>
+                <h3 class="t-h3">Direct Pick-up in Three Cities</h3>
+                <p class="t-muted">Pick up without waiting from our Adapazarı, Kadıköy and Çankaya branches, and reach our team easily throughout your journey.</p>
+            </article>
+        </div>
+
+        <div class="section-actions">
+            <a asp-controller="Cars" asp-action="Index" class="btn btn-primary">Explore the Fleet</a>
+            <a asp-controller="Home" asp-action="Contact" class="btn btn-outline">Contact Our Branches</a>
+        </div>
+    </div>
+</section>

@@ -3,44 +3,63 @@
     ViewData["Title"] = "Register";
 }
 
-<h2>Register</h2>
+<section class="layout-auth">
+    <aside class="auth-aside auth-aside--register">
+        <div class="auth-aside-content">
+            <span class="t-eyebrow">FOURENT · NEW MEMBERSHIP</span>
+            <h1 class="auth-aside-title">Calm, Transparent and Effortless Rentals</h1>
+            <p class="auth-aside-copy">
+                Create your free account and get instant access to our current fleet at the Adapazarı, Kadıköy and Çankaya branches.
+            </p>
+        </div>
+    </aside>
 
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Register" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <div class="mb-3">
-                <label class="form-label">Full Name</label>
-                <input asp-for="FullName" class="form-control" />
-                <span asp-validation-for="FullName" class="text-danger"></span>
+    <div class="auth-main">
+        <div class="auth-panel">
+            <div class="auth-panel-header">
+                <span class="t-eyebrow">CREATE ACCOUNT</span>
+                <h2 class="t-h2">Join Us</h2>
+                <p class="t-muted t-small">Enter a few details to start your membership right away.</p>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Email</label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
+            <form asp-action="Register" method="post" asp-antiforgery="false">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly"></div>
 
-            <div class="mb-3">
-                <label class="form-label">Password</label>
-                <input asp-for="Password" type="password" class="form-control" />
-                <div class="form-text">At least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol.</div>
-                <span asp-validation-for="Password" class="text-danger"></span>
-            </div>
+                <div class="form-group">
+                    <label asp-for="FullName" class="form-label">Full Name</label>
+                    <input asp-for="FullName" class="form-control" autocomplete="name" placeholder="Your full name" />
+                    <span asp-validation-for="FullName"></span>
+                </div>
 
-            <div class="mb-3">
-                <label class="form-label">Confirm Password</label>
-                <input asp-for="ConfirmPassword" type="password" class="form-control" />
-                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-            </div>
+                <div class="form-group">
+                    <label asp-for="Email" class="form-label">Email Address</label>
+                    <input asp-for="Email" type="email" class="form-control" autocomplete="email" placeholder="example@email.com" />
+                    <span asp-validation-for="Email"></span>
+                </div>
 
-            <button type="submit" class="btn btn-primary">Register</button>
-        </form>
-        <p class="mt-3">Already have an account? <a asp-action="Login">Log in</a></p>
+                <div class="form-group">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" type="password" class="form-control" autocomplete="new-password" placeholder="Choose a strong password" />
+                    <p class="form-hint">At least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol.</p>
+                    <span asp-validation-for="Password"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" autocomplete="new-password" placeholder="Re-enter your password" />
+                    <span asp-validation-for="ConfirmPassword"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-block">Register</button>
+                </div>
+            </form>
+
+            <p class="auth-panel-footer t-small t-muted">
+                Already have an account?
+                <a asp-controller="Account" asp-action="Login" class="t-link">Log in</a>
+            </p>
+        </div>
     </div>
-</div>
-
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+</section>

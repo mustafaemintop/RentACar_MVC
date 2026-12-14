@@ -3,69 +3,127 @@
     ViewData["Title"] = "Rental Confirmation";
 }
 
-<h2>Rental Confirmation</h2>
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <span>/</span>
+            <a asp-controller="Cars" asp-action="Index">Models</a>
+            <span>/</span>
+            <a asp-controller="Cars" asp-action="Details" asp-route-id="@Model.CarId">@Model.CarTitle</a>
+            <span>/</span>
+            <span>Rental</span>
+        </nav>
 
-<div class="card mb-4">
-    <div class="row g-0">
-        @if (!string.IsNullOrEmpty(Model.ImageUrl))
-        {
-            <div class="col-md-4">
-                <img src="@Model.ImageUrl" alt="@Model.CarTitle" class="img-fluid rounded-start" />
-            </div>
-        }
-        <div class="col-md-8">
-            <div class="card-body">
-                <h5 class="card-title">@Model.CarTitle</h5>
-                <p class="card-text mb-1">Daily price: <strong>@Model.DailyPrice ₺</strong></p>
-                <p class="card-text mb-0">Available stock: <strong>@Model.StockCount</strong></p>
+        <div class="page-header-inner">
+            <div>
+                <span class="t-eyebrow">FOURENT BOOKING</span>
+                <h1 class="t-h1">Rental Details</h1>
+                <p class="t-muted">Choose your rental period and pick-up branch to complete your booking.</p>
             </div>
         </div>
     </div>
-</div>
+</section>
 
-<div class="row">
-    <div class="col-md-6">
-        <form asp-action="Create" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<section class="section section--tight">
+    <div class="container">
+        <div class="layout-split-booking">
+            <div class="form-card">
+                <div class="form-card-header">
+                    <span class="t-eyebrow">RENTAL FORM</span>
+                    <h2 class="t-h2">Duration and Pick-up Branch</h2>
+                </div>
 
-            <input type="hidden" asp-for="CarId" />
+                <form asp-action="Create" method="post" asp-antiforgery="false">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly"></div>
 
-            <div class="mb-3">
-                <label asp-for="Days" class="form-label">How many days will you rent?</label>
-                <input asp-for="Days" type="number" min="1" max="30" class="form-control"
-                       id="days" oninput="updateTotal()" />
-                <span asp-validation-for="Days" class="text-danger"></span>
+                    <input type="hidden" asp-for="CarId" />
+
+                    <div class="form-group">
+                        <label asp-for="Days" class="form-label">Rental Duration (Days)</label>
+                        <input asp-for="Days" type="number" min="1" max="30" class="form-control t-num" />
+                        <p class="form-hint">You can choose a rental period between 1 and 30 days.</p>
+                        <span asp-validation-for="Days"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="LocationId" class="form-label">Pick-up Branch</label>
+                        <select asp-for="LocationId" asp-items="ViewBag.Locations" class="form-select">
+                            <option value="">-- Select a branch --</option>
+                        </select>
+                        <p class="form-hint">Select the authorised branch where you will pick up your car.</p>
+                        <span asp-validation-for="LocationId"></span>
+                    </div>
+
+                    <div class="alert alert--info">
+                        <strong>Transparent Pricing:</strong> The total price is calculated on the server at confirmation as
+                        <span class="t-num">Daily Rate (@Model.DailyPrice.ToString("N0") ₺) × Number of Days</span>.
+                        This is a demo booking; no online payment is taken.
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-accent">Confirm Rental</button>
+                        <a asp-controller="Cars" asp-action="Details" asp-route-id="@Model.CarId" class="btn btn-outline">Cancel</a>
+                    </div>
+                </form>
             </div>
 
-            <div class="mb-3">
-                <label asp-for="LocationId" class="form-label">Pick-up branch</label>
-                <select asp-for="LocationId" asp-items="ViewBag.Locations" class="form-select">
-                    <option value="">-- Select a branch --</option>
-                </select>
-                <span asp-validation-for="LocationId" class="text-danger"></span>
-            </div>
+            <aside class="summary-card">
+                <div class="summary-card-media">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" alt="@Model.CarTitle" />
+                    }
+                    else
+                    {
+                        <div class="car-placeholder">
+                            <span class="t-eyebrow">SELECTED MODEL</span>
+                            <span>@Model.CarTitle</span>
+                        </div>
+                    }
+                </div>
 
-            <div class="mb-3">
-                <label class="form-label">Total Amount</label>
-                <div><strong id="total"></strong></div>
-            </div>
+                <div class="summary-card-body">
+                    <span class="t-eyebrow">CAR SUMMARY</span>
+                    <h2 class="t-h3">@Model.CarTitle</h2>
 
-            <p class="text-muted">This is a demo rental; no payment is taken.</p>
+                    <div class="summary-row">
+                        <span class="t-muted">Daily Rate</span>
+                        <strong class="t-num">@Model.DailyPrice.ToString("N0") ₺ / day</strong>
+                    </div>
 
-            <button type="submit" class="btn btn-primary">Confirm Rental</button>
-        </form>
+                    <div class="summary-row">
+                        <span class="t-muted">Availability</span>
+                        @if (Model.StockCount > 0)
+                        {
+                            <span class="badge badge--ok t-num">@Model.StockCount available</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge--err">Out of stock</span>
+                        }
+                    </div>
+
+                    <div class="summary-row">
+                        <span class="t-muted">Calculation</span>
+                        <span class="t-small">Daily Rate × Number of Days</span>
+                    </div>
+
+                    <div class="summary-total">
+                        <span class="t-small t-muted">
+                            Once the booking is confirmed, the car is reserved in your name and appears among your active rentals.
+                        </span>
+                    </div>
+
+                    <div class="trust-strip" role="list" aria-label="FOURENT rental standards">
+                        <div class="trust-item" role="listitem">Full Insurance Included</div>
+                        <div class="trust-item" role="listitem">24/7 Roadside Assistance</div>
+                        <div class="trust-item" role="listitem">No Hidden Fees</div>
+                        <div class="trust-item" role="listitem">Authorised-Serviced Fleet</div>
+                    </div>
+                </div>
+            </aside>
+        </div>
     </div>
-</div>
-
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-    <script>
-        // Informational only; the real amount is always calculated on the server.
-        const dailyPrice = @Model.DailyPrice;
-        function updateTotal() {
-            const days = parseInt(document.getElementById('days').value) || 0;
-            document.getElementById('total').textContent = (days * dailyPrice) + ' ₺';
-        }
-        updateTotal();
-    </script>
-}
+</section>

@@ -1,95 +1,241 @@
 @model Car
 @inject UserManager<IdentityUser> UserManager
 @{
-    ViewData["Title"] = Model.Brand!.Name + " " + Model.ModelName;
+    var fullTitle = $"{Model.Brand?.Name} {Model.ModelName}".Trim();
+    ViewData["Title"] = fullTitle;
     var currentUserId = UserManager.GetUserId(User);
     bool isAdmin = User.IsInRole("Admin");
 }
 
-<h2>@Model.Brand!.Name @Model.ModelName</h2>
+<section class="section section--tight">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <span aria-hidden="true">/</span>
+            <a asp-controller="Cars" asp-action="Index">Models</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">@fullTitle</span>
+        </nav>
 
-<div class="row">
-    @if (Model.ImageUrl != null)
-    {
-        <div class="col-md-5 mb-3">
-            <img src="@Model.ImageUrl" class="img-fluid rounded" alt="@Model.ModelName" />
-        </div>
-    }
-    <div class="col-md-7">
-        <table class="table">
-            <tr><th>Brand</th><td>@Model.Brand.Name</td></tr>
-            <tr><th>Model</th><td>@Model.ModelName</td></tr>
-            <tr><th>Year</th><td>@Model.Year</td></tr>
-            <tr><th>Mileage</th><td>@Model.Mileage km</td></tr>
-            <tr><th>Fuel Type</th><td>@Model.FuelType!.Name</td></tr>
-            <tr><th>Engine Power</th><td>@(Model.EnginePower ?? "Not specified")</td></tr>
-            <tr><th>Daily Price</th><td>@Model.DailyPrice ₺</td></tr>
-            <tr><th>Stock</th><td>@Model.StockCount</td></tr>
-        </table>
-
-        @if (Model.StockCount == 0)
-        {
-            <button class="btn btn-secondary" disabled>Out of Stock</button>
-        }
-        else if (!isAdmin)
-        {
-            <a asp-controller="Rentals" asp-action="Create" asp-route-carId="@Model.Id" class="btn btn-primary">Rent</a>
-        }
-
-        @if (isAdmin)
-        {
-            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit Listing</a>
-            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete Listing</a>
-        }
-    </div>
-</div>
-
-<section id="yorumlar" class="mt-4">
-    <h4>Comments</h4>
-
-    @if (User.Identity!.IsAuthenticated)
-    {
-        <form asp-controller="Comments" asp-action="Create" method="post" class="mb-4">
-            <input type="hidden" name="CarId" value="@Model.Id" />
-            <textarea name="Content" class="form-control mb-2" required minlength="2" maxlength="500"></textarea>
-            <button type="submit" class="btn btn-primary">Post Comment</button>
-        </form>
-    }
-    else
-    {
-        <p>To write a comment, please <a asp-controller="Account" asp-action="Login">log in</a>.</p>
-    }
-
-    @if (Model.Comments.Count == 0)
-    {
-        <p class="text-muted">No comments yet.</p>
-    }
-
-    @foreach (var comment in Model.Comments.OrderByDescending(c => c.CreatedAt))
-    {
-        <div class="card mb-2">
-            <div class="card-body">
-                <p class="mb-1">
-                    <strong>@comment.UserEmail</strong>
-                    <span class="text-muted small">@comment.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
-                    @if (comment.UpdatedAt != null)
+        <div class="layout-detail">
+            <div class="detail-main">
+                <div class="vehicle-media">
+                    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
                     {
-                        <span class="text-muted small">(edited)</span>
+                        <img src="@Model.ImageUrl" alt="@fullTitle" />
                     }
-                </p>
-                <p class="mb-2">@comment.Content</p>
+                    else
+                    {
+                        <div class="car-placeholder car-placeholder--lg" aria-hidden="true">
+                            <span class="car-placeholder-brand">@Model.Brand?.Name</span>
+                            <strong class="car-placeholder-model">@Model.ModelName</strong>
+                            <span class="car-placeholder-meta t-num">@Model.Year · @Model.FuelType?.Name · @Model.Mileage.ToString("N0") km</span>
+                        </div>
+                    }
+                </div>
 
-                @* Sahibi düzenleyip silebilir; Admin başkasının yorumunu sadece silebilir. *@
-                @if (comment.UserId == currentUserId)
-                {
-                    <a asp-controller="Comments" asp-action="Edit" asp-route-id="@comment.Id" class="btn btn-sm btn-warning">Edit</a>
-                    <a asp-controller="Comments" asp-action="Delete" asp-route-id="@comment.Id" class="btn btn-sm btn-danger">Delete</a>
-                }
-                else if (isAdmin)
-                {
-                    <a asp-controller="Comments" asp-action="Delete" asp-route-id="@comment.Id" class="btn btn-sm btn-danger">Delete</a>
-                }
+                <div class="detail-block">
+                    <span class="t-eyebrow">SPECIFICATIONS</span>
+                    <h2 class="t-h2">Car Details</h2>
+
+                    <dl class="spec-grid">
+                        <div class="spec-item">
+                            <dt class="t-eyebrow">Brand</dt>
+                            <dd>@Model.Brand?.Name</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt class="t-eyebrow">Model</dt>
+                            <dd>@Model.ModelName</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt class="t-eyebrow">Year</dt>
+                            <dd class="t-num">@Model.Year</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt class="t-eyebrow">Fuel Type</dt>
+                            <dd>@Model.FuelType?.Name</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt class="t-eyebrow">Mileage</dt>
+                            <dd class="t-num">@Model.Mileage.ToString("N0") km</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt class="t-eyebrow">Engine Power</dt>
+                            <dd>@(string.IsNullOrWhiteSpace(Model.EnginePower) ? "Not specified" : Model.EnginePower)</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt class="t-eyebrow">Stock</dt>
+                            <dd class="t-num">@(Model.StockCount > 0 ? $"{Model.StockCount} available" : "Out of stock")</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt class="t-eyebrow">Coverage</dt>
+                            <dd>Full Insurance &amp; 24/7 Support</dd>
+                        </div>
+                    </dl>
+
+                    <div class="trust-strip" aria-label="FOURENT rental standards">
+                        <div class="trust-item">
+                            <strong>Full Insurance Included</strong>
+                            <span class="t-small t-muted">Standard coverage on every rental</span>
+                        </div>
+                        <div class="trust-item">
+                            <strong>24/7 Roadside Assistance</strong>
+                            <span class="t-small t-muted">Uninterrupted support throughout your trip</span>
+                        </div>
+                        <div class="trust-item">
+                            <strong>Authorised Service Maintained</strong>
+                            <span class="t-small t-muted">Thorough inspection before delivery</span>
+                        </div>
+                        <div class="trust-item">
+                            <strong>Transparent Daily Rate</strong>
+                            <span class="t-small t-muted">A clear price with no hidden fees</span>
+                        </div>
+                    </div>
+                </div>
+
+                <section id="comments" class="reviews-section" aria-labelledby="reviews-heading">
+                    <div class="reviews-header">
+                        <span class="t-eyebrow">REVIEWS</span>
+                        <h2 id="reviews-heading" class="t-h2">
+                            Comments <span class="t-muted t-num">(@Model.Comments.Count)</span>
+                        </h2>
+                    </div>
+
+                    @if (User.Identity!.IsAuthenticated)
+                    {
+                        <form asp-controller="Comments" asp-action="Create" method="post" class="review-form">
+                            <input type="hidden" name="CarId" value="@Model.Id" />
+                            <div class="form-group">
+                                <label for="comment-content" class="form-label">Your Comment</label>
+                                <textarea id="comment-content" name="Content" class="form-textarea" rows="4" required minlength="2" maxlength="500" placeholder="Share your experience with this car..."></textarea>
+                                <span class="form-hint">Between 2 and 500 characters.</span>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <p class="t-small t-muted">
+                            To write a comment, please <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", "Cars", new { id = Model.Id })" class="t-link">log in</a>.
+                        </p>
+                    }
+
+                    @if (Model.Comments.Count == 0)
+                    {
+                        <div class="empty-state">
+                            <p class="t-muted">No comments yet.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="review-list">
+                            @foreach (var comment in Model.Comments.OrderByDescending(c => c.CreatedAt))
+                            {
+                                <article class="review-item">
+                                    <div class="review-header">
+                                        <strong>@comment.UserEmail</strong>
+                                        <span class="t-small t-muted t-num">
+                                            @comment.CreatedAt.ToString("dd.MM.yyyy HH:mm")@(comment.UpdatedAt.HasValue ? " · Edited" : "")
+                                        </span>
+                                    </div>
+                                    <p class="review-body">@comment.Content</p>
+
+                                    @* Sahibi düzenleyip silebilir; Admin başkasının yorumunu sadece silebilir. *@
+                                    @if (comment.UserId == currentUserId)
+                                    {
+                                        <div class="cluster review-actions">
+                                            <a asp-controller="Comments" asp-action="Edit" asp-route-id="@comment.Id" class="btn btn-ghost btn-sm">Edit</a>
+                                            <a asp-controller="Comments" asp-action="Delete" asp-route-id="@comment.Id" class="btn btn-danger-outline btn-sm">Delete</a>
+                                        </div>
+                                    }
+                                    else if (isAdmin)
+                                    {
+                                        <div class="cluster review-actions">
+                                            <a asp-controller="Comments" asp-action="Delete" asp-route-id="@comment.Id" class="btn btn-danger-outline btn-sm">Delete</a>
+                                        </div>
+                                    }
+                                </article>
+                            }
+                        </div>
+                    }
+                </section>
             </div>
+
+            <aside class="summary-card" aria-label="Car rental summary">
+                <div class="summary-header">
+                    <span class="t-eyebrow">@Model.Brand?.Name</span>
+                    <h1 class="t-h1">@Model.ModelName</h1>
+                    <div class="summary-status">
+                        @if (Model.StockCount <= 0)
+                        {
+                            <span class="badge badge--err">Out of Stock</span>
+                        }
+                        else if (Model.StockCount == 1)
+                        {
+                            <span class="badge badge--warn">Last One Available</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge--ok t-num">@Model.StockCount Cars Available</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="summary-price">
+                    <span class="t-eyebrow">DAILY RENTAL RATE</span>
+                    <div class="summary-rate t-num">
+                        <span class="t-h1">@Model.DailyPrice.ToString("N0") ₺</span>
+                        <span class="t-muted">/ day</span>
+                    </div>
+                </div>
+
+                <div class="summary-rows">
+                    <div class="summary-row">
+                        <span class="t-muted">Year</span>
+                        <span class="t-num">@Model.Year</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="t-muted">Fuel Type</span>
+                        <span>@Model.FuelType?.Name</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="t-muted">Mileage</span>
+                        <span class="t-num">@Model.Mileage.ToString("N0") km</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="t-muted">Engine Power</span>
+                        <span>@(string.IsNullOrWhiteSpace(Model.EnginePower) ? "Not specified" : Model.EnginePower)</span>
+                    </div>
+                </div>
+
+                <div class="summary-actions">
+                    @if (isAdmin)
+                    {
+                        <a asp-controller="Cars" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary btn-block">Edit Listing</a>
+                        <a asp-controller="Cars" asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger-outline btn-block">Delete Listing</a>
+                    }
+                    else if (Model.StockCount <= 0)
+                    {
+                        <div class="alert alert--warn">
+                            This car is currently rented out at all our branches. You can browse our other available models.
+                        </div>
+                        <a asp-controller="Cars" asp-action="Index" class="btn btn-outline btn-block">Browse Other Models</a>
+                    }
+                    else if (User.IsInRole("User"))
+                    {
+                        <a asp-controller="Rentals" asp-action="Create" asp-route-carId="@Model.Id" class="btn btn-accent btn-lg btn-block">Rent This Car</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", "Cars", new { id = Model.Id })" class="btn btn-accent btn-lg btn-block">Log In to Rent</a>
+                        <p class="t-small t-muted t-center">
+                            Don't have an account yet? <a asp-controller="Account" asp-action="Register">Register</a>
+                        </p>
+                    }
+
+                    <a asp-controller="Cars" asp-action="Index" class="btn btn-ghost btn-block">Back to All Models</a>
+                </div>
+            </aside>
         </div>
-    }
+    </div>
 </section>

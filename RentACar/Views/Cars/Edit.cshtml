@@ -3,72 +3,104 @@
     ViewData["Title"] = "Edit Listing";
 }
 
-<h2>Edit Listing</h2>
+<section class="page-header">
+    <div class="container">
+        <nav class="admin-bar" aria-label="Management panel">
+            <a asp-controller="Cars" asp-action="Index" class="admin-bar-link admin-bar-link--active" aria-current="page">Cars</a>
+            <a asp-controller="Rentals" asp-action="AdminRentals" class="admin-bar-link">Rentals</a>
+            <a asp-controller="Brands" asp-action="Index" class="admin-bar-link">Brands</a>
+            <a asp-controller="FuelTypes" asp-action="Index" class="admin-bar-link">Fuel Types</a>
+            <a asp-controller="Locations" asp-action="Index" class="admin-bar-link">Branches</a>
+            <a asp-controller="Home" asp-action="Messages" class="admin-bar-link">Messages</a>
+        </nav>
 
-<div class="row">
-    <div class="col-md-6">
-        <form asp-action="Edit" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-
-            <div class="mb-3">
-                <label class="form-label">Brand</label>
-                <select asp-for="BrandId" asp-items="ViewBag.Brands" class="form-select" data-val-required="Please select a brand.">
-                    <option value="">-- Select a brand --</option>
-                </select>
-                <span asp-validation-for="BrandId" class="text-danger"></span>
+        <div class="page-header-inner">
+            <div class="page-header-meta">
+                <p class="t-eyebrow">Fleet Management</p>
+                <h1 class="t-h1">Edit Listing</h1>
+                <p class="t-muted">Update the specifications, pricing or stock of @Model.ModelName.</p>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Model</label>
-                <input asp-for="ModelName" class="form-control" />
-                <span asp-validation-for="ModelName" class="text-danger"></span>
+            <div class="page-header-actions">
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline btn-sm">Back to Car Details</a>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Year</label>
-                <input asp-for="Year" class="form-control" data-val-required="Year is required." />
-                <span asp-validation-for="Year" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Mileage</label>
-                <input asp-for="Mileage" class="form-control" data-val-required="Mileage is required." />
-                <span asp-validation-for="Mileage" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Daily Price (₺)</label>
-                <input asp-for="DailyPrice" class="form-control" data-val-required="Daily price is required." />
-                <span asp-validation-for="DailyPrice" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Fuel Type</label>
-                <select asp-for="FuelTypeId" asp-items="ViewBag.FuelTypes" class="form-select" data-val-required="Please select a fuel type.">
-                    <option value="">-- Select a fuel type --</option>
-                </select>
-                <span asp-validation-for="FuelTypeId" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Engine Power</label>
-                <small class="text-muted">(Optional — shown as 'Not specified' if left empty)</small>
-                <input asp-for="EnginePower" class="form-control" />
-                <span asp-validation-for="EnginePower" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Stock</label>
-                <input asp-for="StockCount" class="form-control" data-val-required="Stock is required." />
-                <span asp-validation-for="StockCount" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Image URL</label>
-                <small class="text-muted">(Optional)</small>
-                <input asp-for="ImageUrl" class="form-control" />
-                <span asp-validation-for="ImageUrl" class="text-danger"></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Update</button>
-            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Cancel</a>
-        </form>
+        </div>
     </div>
-</div>
+</section>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+<section class="section section--tight">
+    <div class="container">
+        <div class="form-card form-card--narrow">
+            <form asp-action="Edit" method="post" asp-antiforgery="true">
+                <div asp-validation-summary="ModelOnly"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label asp-for="BrandId" class="form-label">Brand</label>
+                        <select asp-for="BrandId" asp-items="ViewBag.Brands" class="form-select">
+                            <option value="">Select a brand</option>
+                        </select>
+                        <span asp-validation-for="BrandId"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ModelName" class="form-label">Model</label>
+                        <input asp-for="ModelName" class="form-control" />
+                        <span asp-validation-for="ModelName"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Year" class="form-label">Year</label>
+                        <input asp-for="Year" type="number" min="1990" max="2026" class="form-control t-num" />
+                        <span asp-validation-for="Year"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="FuelTypeId" class="form-label">Fuel Type</label>
+                        <select asp-for="FuelTypeId" asp-items="ViewBag.FuelTypes" class="form-select">
+                            <option value="">Select a fuel type</option>
+                        </select>
+                        <span asp-validation-for="FuelTypeId"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Mileage" class="form-label">Mileage</label>
+                        <input asp-for="Mileage" type="number" min="0" max="1000000" class="form-control t-num" />
+                        <span asp-validation-for="Mileage"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="DailyPrice" class="form-label">Daily Price (₺)</label>
+                        <input asp-for="DailyPrice" type="number" min="1" max="100000" class="form-control t-num" />
+                        <span asp-validation-for="DailyPrice"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="EnginePower" class="form-label">Engine Power</label>
+                        <input asp-for="EnginePower" class="form-control" />
+                        <p class="form-hint">Optional — shown as "Not specified" if left empty.</p>
+                        <span asp-validation-for="EnginePower"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="StockCount" class="form-label">Stock</label>
+                        <input asp-for="StockCount" type="number" min="0" max="1000" class="form-control t-num" />
+                        <span asp-validation-for="StockCount"></span>
+                    </div>
+
+                    <div class="form-group form-group--full">
+                        <label asp-for="ImageUrl" class="form-label">Image URL</label>
+                        <input asp-for="ImageUrl" class="form-control" placeholder="https://..." />
+                        <p class="form-hint">Optional — the default showcase placeholder is used if left empty.</p>
+                        <span asp-validation-for="ImageUrl"></span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

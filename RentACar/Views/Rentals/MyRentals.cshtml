@@ -3,38 +3,104 @@
     ViewData["Title"] = "My Rentals";
 }
 
-<h2>My Rentals</h2>
-
-@if (!Model.Any())
-{
-    <div class="alert alert-info">
-        You have no active rentals at the moment.
-        <a asp-controller="Cars" asp-action="Index">Browse all cars</a>
-    </div>
-}
-else
-{
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Car</th>
-                <th>Branch</th>
-                <th>Rental Date</th>
-                <th>Days</th>
-                <th>Amount Paid</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var rental in Model)
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-inner">
+            <div>
+                <span class="t-eyebrow">MY ACCOUNT</span>
+                <h1 class="t-h1">My Rentals</h1>
+                <p class="t-muted">Review your active car bookings, pick-up branches and total prices.</p>
+            </div>
+            @if (Model.Count > 0)
             {
-                <tr>
-                    <td>@rental.Car!.Brand!.Name @rental.Car.ModelName</td>
-                    <td>@rental.Location!.Name</td>
-                    <td>@rental.RentalDate.ToString("dd.MM.yyyy HH:mm")</td>
-                    <td>@rental.Days</td>
-                    <td>@rental.TotalPrice ₺</td>
-                </tr>
+                <div class="page-header-meta">
+                    <span class="badge badge--info t-num">@Model.Count active rentals</span>
+                </div>
             }
-        </tbody>
-    </table>
-}
+        </div>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container">
+        <nav class="subnav-tabs" aria-label="Account sections">
+            <a asp-controller="Account" asp-action="Profile" class="subnav-tab">My Profile</a>
+            <a asp-controller="Rentals" asp-action="MyRentals" class="subnav-tab subnav-tab--active">My Rentals</a>
+        </nav>
+
+        @if (Model.Count == 0)
+        {
+            <div class="empty-state">
+                <span class="t-eyebrow">NO ACTIVE RECORDS</span>
+                <h2 class="t-h2">You Have No Active Rentals</h2>
+                <p class="t-muted">
+                    Browse our current fleet to choose the model that suits you best and book it instantly.
+                </p>
+                <div class="cluster cluster--center">
+                    <a asp-controller="Cars" asp-action="Index" class="btn btn-primary">Explore Models</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="rental-ledger">
+                @foreach (var rental in Model)
+                {
+                    var carTitle = $"{rental.Car?.Brand?.Name} {rental.Car?.ModelName}".Trim();
+                    var locationText = rental.Location != null
+                        ? (!string.IsNullOrWhiteSpace(rental.Location.City)
+                            ? $"{rental.Location.Name}, {rental.Location.City}"
+                            : rental.Location.Name)
+                        : "Not specified";
+
+                    <article class="rental-item">
+                        <div class="rental-item-media">
+                            @if (!string.IsNullOrEmpty(rental.Car?.ImageUrl))
+                            {
+                                <img src="@rental.Car.ImageUrl" alt="@carTitle" />
+                            }
+                            else
+                            {
+                                <div class="car-placeholder">
+                                    <span class="t-eyebrow">@rental.Car?.Brand?.Name</span>
+                                    <span>@rental.Car?.ModelName</span>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="rental-item-info">
+                            <span class="t-eyebrow">@rental.Car?.Brand?.Name</span>
+                            <h2 class="t-h3">
+                                <a asp-controller="Cars" asp-action="Details" asp-route-id="@rental.CarId">@carTitle</a>
+                            </h2>
+
+                            <div class="rental-item-meta">
+                                <div>
+                                    <span class="t-muted t-small">Rental Date</span>
+                                    <strong class="t-num">@rental.RentalDate.ToString("dd.MM.yyyy HH:mm")</strong>
+                                </div>
+                                <div>
+                                    <span class="t-muted t-small">Duration</span>
+                                    <strong class="t-num">@rental.Days days</strong>
+                                </div>
+                                <div>
+                                    <span class="t-muted t-small">Pick-up Branch</span>
+                                    <strong>@locationText</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rental-item-actions t-right">
+                            <span class="badge badge--ok">Active</span>
+                            <div class="rental-item-price">
+                                <span class="t-muted t-small">Total Price</span>
+                                <strong class="t-h3 t-num">@rental.TotalPrice.ToString("N0") ₺</strong>
+                            </div>
+                            <a asp-controller="Cars" asp-action="Details" asp-route-id="@rental.CarId" class="btn btn-outline btn-sm">View Car</a>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>

@@ -1,62 +1,122 @@
 @model List<Rental>
 @{
     ViewData["Title"] = "Rentals";
+    int totalRevenue = ViewBag.TotalRevenue is int rev ? rev : 0;
+    int activeCount = ViewBag.ActiveCount is int active ? active : 0;
 }
 
-<h2>Rentals</h2>
+<section class="page-header">
+    <div class="container">
+        <nav class="admin-bar" aria-label="Management panel">
+            <a asp-controller="Cars" asp-action="Index" class="admin-bar-link">Cars</a>
+            <a asp-controller="Rentals" asp-action="AdminRentals" class="admin-bar-link admin-bar-link--active" aria-current="page">Rentals</a>
+            <a asp-controller="Brands" asp-action="Index" class="admin-bar-link">Brands</a>
+            <a asp-controller="FuelTypes" asp-action="Index" class="admin-bar-link">Fuel Types</a>
+            <a asp-controller="Locations" asp-action="Index" class="admin-bar-link">Branches</a>
+            <a asp-controller="Home" asp-action="Messages" class="admin-bar-link">Messages</a>
+        </nav>
 
-<div class="alert alert-info d-flex flex-wrap gap-4">
-    <div><strong>Total Revenue:</strong> @ViewBag.TotalRevenue ₺</div>
-    <div><strong>Active Rentals:</strong> @ViewBag.ActiveCount</div>
-</div>
+        <div class="page-header-inner">
+            <div class="page-header-meta">
+                <p class="t-eyebrow">Management Panel</p>
+                <h1 class="t-h1">Rental Records</h1>
+                <p class="t-muted">Active and completed bookings, return status and total revenue overview.</p>
+            </div>
+            <div class="page-header-actions">
+                <a asp-controller="Cars" asp-action="Index" class="btn btn-outline btn-sm">Car Fleet</a>
+            </div>
+        </div>
+    </div>
+</section>
 
-@if (!Model.Any())
-{
-    <div class="alert alert-info">No rentals have been made yet.</div>
-}
-else
-{
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Car</th>
-                <th>Renter</th>
-                <th>Branch</th>
-                <th>Date</th>
-                <th>Days</th>
-                <th>Amount</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var rental in Model)
-            {
-                <tr>
-                    <td>@rental.Car!.Brand!.Name @rental.Car.ModelName</td>
-                    <td>@rental.UserEmail</td>
-                    <td>@rental.Location!.Name</td>
-                    <td>@rental.RentalDate.ToString("dd.MM.yyyy HH:mm")</td>
-                    <td>@rental.Days</td>
-                    <td>@rental.TotalPrice ₺</td>
-                    <td>
-                        @if (!rental.IsReturned)
-                        {
-                            <form asp-action="ReturnCar" method="post" class="d-inline">
-                                <input type="hidden" name="rentalId" value="@rental.Id" />
-                                <button type="submit" class="btn btn-sm btn-success">Mark as Returned</button>
-                            </form>
-                        }
-                        else
-                        {
-                            <span class="badge bg-success">Completed</span>
-                            @if (rental.ReturnDate.HasValue)
+<section class="section section--tight">
+    <div class="container">
+        <div class="kpi-grid">
+            <article class="kpi-card">
+                <p class="kpi-label">Total Revenue</p>
+                <p class="kpi-value t-num">@totalRevenue.ToString("N0") ₺</p>
+                <p class="kpi-meta">All active and completed rentals</p>
+            </article>
+            <article class="kpi-card">
+                <p class="kpi-label">Active Rentals</p>
+                <p class="kpi-value t-num">@activeCount</p>
+                <p class="kpi-meta">Cars waiting to be returned</p>
+            </article>
+            <article class="kpi-card">
+                <p class="kpi-label">Total Records</p>
+                <p class="kpi-value t-num">@Model.Count</p>
+                <p class="kpi-meta">All rental transactions in the system</p>
+            </article>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <p class="t-eyebrow">No Records</p>
+                <h2 class="t-h3">No rentals yet</h2>
+                <p class="t-muted">Records will appear here when users book a car.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-card">
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Car</th>
+                                <th>Customer</th>
+                                <th>Branch</th>
+                                <th>Days</th>
+                                <th>Rental Date</th>
+                                <th>Total Price</th>
+                                <th>Status</th>
+                                <th class="t-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var rental in Model)
                             {
-                                <span class="text-muted small">@rental.ReturnDate.Value.ToString("dd.MM.yyyy HH:mm")</span>
+                                <tr>
+                                    <td class="table-cell-primary">@rental.Car?.Brand?.Name @rental.Car?.ModelName</td>
+                                    <td class="table-cell-muted">@rental.UserEmail</td>
+                                    <td>@rental.Location?.Name</td>
+                                    <td class="t-num">@rental.Days days</td>
+                                    <td class="t-num table-cell-muted">@rental.RentalDate.ToString("dd.MM.yyyy HH:mm")</td>
+                                    <td class="t-num table-cell-primary">@rental.TotalPrice.ToString("N0") ₺</td>
+                                    <td>
+                                        @if (!rental.IsReturned)
+                                        {
+                                            <span class="badge badge--warn">Active</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge--ok">Returned</span>
+                                            @if (rental.ReturnDate.HasValue)
+                                            {
+                                                <div class="t-small t-muted t-num">@rental.ReturnDate.Value.ToString("dd.MM.yyyy HH:mm")</div>
+                                            }
+                                        }
+                                    </td>
+                                    <td class="table-actions">
+                                        @if (!rental.IsReturned)
+                                        {
+                                            <form asp-controller="Rentals" asp-action="ReturnCar" method="post" asp-antiforgery="true">
+                                                <input type="hidden" name="rentalId" value="@rental.Id" />
+                                                <button type="submit" class="btn btn-outline btn-sm">Mark as Returned</button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="t-small t-muted">Completed</span>
+                                        }
+                                    </td>
+                                </tr>
                             }
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+</section>

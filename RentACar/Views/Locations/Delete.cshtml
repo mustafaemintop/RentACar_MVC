@@ -3,38 +3,71 @@
     ViewData["Title"] = "Delete Branch";
 }
 
-<h2>Delete Branch</h2>
+<section class="page-header">
+    <div class="container">
+        <nav class="admin-bar" aria-label="Management panel">
+            <a asp-controller="Cars" asp-action="Index" class="admin-bar-link">Cars</a>
+            <a asp-controller="Rentals" asp-action="AdminRentals" class="admin-bar-link">Rentals</a>
+            <a asp-controller="Brands" asp-action="Index" class="admin-bar-link">Brands</a>
+            <a asp-controller="FuelTypes" asp-action="Index" class="admin-bar-link">Fuel Types</a>
+            <a asp-controller="Locations" asp-action="Index" class="admin-bar-link admin-bar-link--active" aria-current="page">Branches</a>
+            <a asp-controller="Home" asp-action="Messages" class="admin-bar-link">Messages</a>
+        </nav>
 
-<div class="alert alert-warning">
-    Are you sure you want to delete this branch?
-</div>
-
-<dl class="row">
-    <dt class="col-sm-3">Name</dt>
-    <dd class="col-sm-9">@Model.Name</dd>
-
-    <dt class="col-sm-3">City</dt>
-    <dd class="col-sm-9">@Model.City</dd>
-
-    <dt class="col-sm-3">Address</dt>
-    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Address) ? "-" : Model.Address)</dd>
-
-    <dt class="col-sm-3">Rentals</dt>
-    <dd class="col-sm-9">@Model.Rentals.Count</dd>
-</dl>
-
-@if (Model.Rentals.Any())
-{
-    <div class="alert alert-danger">
-        This branch has rentals and cannot be deleted.
+        <div class="page-header-inner">
+            <div class="page-header-meta">
+                <p class="t-eyebrow">Branch Management</p>
+                <h1 class="t-h1">Delete Branch</h1>
+                <p class="t-muted">Confirm removing the @Model.Name branch from the system.</p>
+            </div>
+            <div class="page-header-actions">
+                <a asp-action="Index" class="btn btn-outline btn-sm">Back to Branch List</a>
+            </div>
+        </div>
     </div>
-    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
-}
-else
-{
-    <form asp-action="Delete" method="post">
-        <input type="hidden" asp-for="Id" />
-        <button type="submit" class="btn btn-danger">Delete</button>
-        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
-    </form>
-}
+</section>
+
+<section class="section section--tight">
+    <div class="container">
+        <div class="form-card form-card--narrow">
+            <dl class="detail-dl">
+                <dt>Branch Name</dt>
+                <dd>@Model.Name</dd>
+
+                <dt>City</dt>
+                <dd>@Model.City</dd>
+
+                <dt>Address</dt>
+                <dd>@(string.IsNullOrWhiteSpace(Model.Address) ? "—" : Model.Address)</dd>
+
+                <dt>Rentals</dt>
+                <dd class="t-num">@Model.Rentals.Count rentals</dd>
+            </dl>
+
+            @if (Model.Rentals.Any())
+            {
+                <div class="alert alert--err">
+                    This branch has <strong class="t-num">@Model.Rentals.Count</strong> rentals and cannot be deleted.
+                </div>
+
+                <div class="form-actions">
+                    <a asp-action="Index" class="btn btn-outline">Back to List</a>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert--warn">
+                    Are you sure you want to permanently delete the <strong>@Model.Name</strong> branch? This action cannot be undone.
+                </div>
+
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post" asp-antiforgery="true">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-danger">Yes, Delete Branch</button>
+                        <a asp-action="Index" class="btn btn-outline">Cancel</a>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</section>

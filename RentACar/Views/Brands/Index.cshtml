@@ -3,36 +3,71 @@
     ViewData["Title"] = "Brands";
 }
 
-<h2>Brands</h2>
+<section class="page-header">
+    <div class="container">
+        <nav class="admin-bar" aria-label="Management panel">
+            <a asp-controller="Cars" asp-action="Index" class="admin-bar-link">Cars</a>
+            <a asp-controller="Rentals" asp-action="AdminRentals" class="admin-bar-link">Rentals</a>
+            <a asp-controller="Brands" asp-action="Index" class="admin-bar-link admin-bar-link--active" aria-current="page">Brands</a>
+            <a asp-controller="FuelTypes" asp-action="Index" class="admin-bar-link">Fuel Types</a>
+            <a asp-controller="Locations" asp-action="Index" class="admin-bar-link">Branches</a>
+            <a asp-controller="Home" asp-action="Messages" class="admin-bar-link">Messages</a>
+        </nav>
 
-<p><a asp-action="Create" class="btn btn-primary">+ New Brand</a></p>
+        <div class="page-header-inner">
+            <div class="page-header-meta">
+                <p class="t-eyebrow">Management Panel</p>
+                <h1 class="t-h1">Brands</h1>
+                <p class="t-muted">Manage the car brands defined in the fleet and the number of cars linked to each brand.</p>
+            </div>
+            <div class="page-header-actions">
+                <a asp-action="Create" class="btn btn-primary">Add New Brand</a>
+            </div>
+        </div>
+    </div>
+</section>
 
-@if (Model.Count == 0)
-{
-    <p>No brands yet.</p>
-}
-else
-{
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Brand</th>
-                <th>Listings</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var brand in Model)
-            {
-                <tr>
-                    <td>@brand.Name</td>
-                    <td>@brand.Cars.Count</td>
-                    <td>
-                        <a asp-action="Edit" asp-route-id="@brand.Id" class="btn btn-sm btn-warning">Edit</a>
-                        <a asp-action="Delete" asp-route-id="@brand.Id" class="btn btn-sm btn-danger">Delete</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+<section class="section section--tight">
+    <div class="container">
+        @if (Model.Count == 0)
+        {
+            <div class="empty-state">
+                <p class="t-eyebrow">No Records</p>
+                <h2 class="t-h3">No brands yet</h2>
+                <p class="t-muted">Create your first brand before adding new cars.</p>
+                <a asp-action="Create" class="btn btn-primary">Add New Brand</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-card">
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Brand Name</th>
+                                <th>Listings</th>
+                                <th class="t-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var brand in Model)
+                            {
+                                <tr>
+                                    <td class="table-cell-primary">@brand.Name</td>
+                                    <td class="t-num">
+                                        <span class="badge badge--neutral t-num">@brand.Cars.Count cars</span>
+                                    </td>
+                                    <td class="table-actions">
+                                        <a asp-action="Edit" asp-route-id="@brand.Id" class="btn btn-outline btn-sm">Edit</a>
+                                        <a asp-action="Delete" asp-route-id="@brand.Id" class="btn btn-danger-outline btn-sm">Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+</section>

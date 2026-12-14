@@ -3,41 +3,75 @@
     ViewData["Title"] = "Branches";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="mb-0">Branches</h2>
-    <a asp-action="Create" class="btn btn-primary">+ New Branch</a>
-</div>
+<section class="page-header">
+    <div class="container">
+        <nav class="admin-bar" aria-label="Management panel">
+            <a asp-controller="Cars" asp-action="Index" class="admin-bar-link">Cars</a>
+            <a asp-controller="Rentals" asp-action="AdminRentals" class="admin-bar-link">Rentals</a>
+            <a asp-controller="Brands" asp-action="Index" class="admin-bar-link">Brands</a>
+            <a asp-controller="FuelTypes" asp-action="Index" class="admin-bar-link">Fuel Types</a>
+            <a asp-controller="Locations" asp-action="Index" class="admin-bar-link admin-bar-link--active" aria-current="page">Branches</a>
+            <a asp-controller="Home" asp-action="Messages" class="admin-bar-link">Messages</a>
+        </nav>
 
-@if (!Model.Any())
-{
-    <div class="alert alert-info">No branches have been added yet.</div>
-}
-else
-{
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>City</th>
-                <th>Address</th>
-                <th>Rentals</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var location in Model)
-            {
-                <tr>
-                    <td>@location.Name</td>
-                    <td>@location.City</td>
-                    <td>@(string.IsNullOrWhiteSpace(location.Address) ? "-" : location.Address)</td>
-                    <td>@location.Rentals.Count</td>
-                    <td class="text-end">
-                        <a asp-action="Edit" asp-route-id="@location.Id" class="btn btn-sm btn-outline-primary">Edit</a>
-                        <a asp-action="Delete" asp-route-id="@location.Id" class="btn btn-sm btn-outline-danger">Delete</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+        <div class="page-header-inner">
+            <div class="page-header-meta">
+                <p class="t-eyebrow">Management Panel</p>
+                <h1 class="t-h1">Branches</h1>
+                <p class="t-muted">Manage pick-up points, their cities and rental activity per branch.</p>
+            </div>
+            <div class="page-header-actions">
+                <a asp-action="Create" class="btn btn-primary">Add New Branch</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container">
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <p class="t-eyebrow">No Records</p>
+                <h2 class="t-h3">No branches yet</h2>
+                <p class="t-muted">Add your first branch so customers can pick up cars.</p>
+                <a asp-action="Create" class="btn btn-primary">Add New Branch</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-card">
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Branch Name</th>
+                                <th>City</th>
+                                <th>Address</th>
+                                <th>Rentals</th>
+                                <th class="t-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var location in Model)
+                            {
+                                <tr>
+                                    <td class="table-cell-primary">@location.Name</td>
+                                    <td>@location.City</td>
+                                    <td class="table-cell-muted">@(string.IsNullOrWhiteSpace(location.Address) ? "—" : location.Address)</td>
+                                    <td class="t-num">
+                                        <span class="badge badge--neutral t-num">@location.Rentals.Count rentals</span>
+                                    </td>
+                                    <td class="table-actions">
+                                        <a asp-action="Edit" asp-route-id="@location.Id" class="btn btn-outline btn-sm">Edit</a>
+                                        <a asp-action="Delete" asp-route-id="@location.Id" class="btn btn-danger-outline btn-sm">Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+</section>

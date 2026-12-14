@@ -3,35 +3,57 @@
     ViewData["Title"] = "Log In";
 }
 
-<h2>Log In</h2>
+<section class="layout-auth">
+    <aside class="auth-aside auth-aside--login">
+        <div class="auth-aside-content">
+            <span class="t-eyebrow">FOURENT MEMBERSHIP</span>
+            <h1 class="auth-aside-title">Pick Up Your Journey Where You Left Off</h1>
+            <p class="auth-aside-copy">
+                Track your active rentals, manage your profile and book a new car from our selected fleet in minutes.
+            </p>
+        </div>
+    </aside>
 
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <div class="mb-3">
-                <label class="form-label">Email</label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
+    <div class="auth-main">
+        <div class="auth-panel">
+            <div class="auth-panel-header">
+                <span class="t-eyebrow">MEMBER LOG IN</span>
+                <h2 class="t-h2">Log In to Your Account</h2>
+                <p class="t-muted t-small">Sign in with your registered email address and password.</p>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Password</label>
-                <input asp-for="Password" type="password" class="form-control" />
-                <span asp-validation-for="Password" class="text-danger"></span>
-            </div>
+            <form asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post" asp-antiforgery="false">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly"></div>
 
-            <div class="mb-3 form-check">
-                <input asp-for="RememberMe" class="form-check-input" />
-                <label class="form-check-label">Remember me</label>
-            </div>
+                <div class="form-group">
+                    <label asp-for="Email" class="form-label">Email Address</label>
+                    <input asp-for="Email" type="email" class="form-control" autocomplete="email" placeholder="example@email.com" />
+                    <span asp-validation-for="Email"></span>
+                </div>
 
-            <button type="submit" class="btn btn-primary">Log In</button>
-        </form>
+                <div class="form-group">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" type="password" class="form-control" autocomplete="current-password" placeholder="Enter your password" />
+                    <span asp-validation-for="Password"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-check">
+                        <input asp-for="RememberMe" type="checkbox" />
+                        <span>Remember me on this device</span>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-block">Log In</button>
+                </div>
+            </form>
+
+            <p class="auth-panel-footer t-small t-muted">
+                Don't have an account yet?
+                <a asp-controller="Account" asp-action="Register" class="t-link">Create a new account</a>
+            </p>
+        </div>
     </div>
-</div>
-
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+</section>

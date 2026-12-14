@@ -3,25 +3,47 @@
     ViewData["Title"] = "New Brand";
 }
 
-<h2>New Brand</h2>
+<section class="page-header">
+    <div class="container">
+        <nav class="admin-bar" aria-label="Management panel">
+            <a asp-controller="Cars" asp-action="Index" class="admin-bar-link">Cars</a>
+            <a asp-controller="Rentals" asp-action="AdminRentals" class="admin-bar-link">Rentals</a>
+            <a asp-controller="Brands" asp-action="Index" class="admin-bar-link admin-bar-link--active" aria-current="page">Brands</a>
+            <a asp-controller="FuelTypes" asp-action="Index" class="admin-bar-link">Fuel Types</a>
+            <a asp-controller="Locations" asp-action="Index" class="admin-bar-link">Branches</a>
+            <a asp-controller="Home" asp-action="Messages" class="admin-bar-link">Messages</a>
+        </nav>
 
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <div class="mb-3">
-                <label class="form-label">Brand Name</label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
+        <div class="page-header-inner">
+            <div class="page-header-meta">
+                <p class="t-eyebrow">Brand Management</p>
+                <h1 class="t-h1">Add New Brand</h1>
+                <p class="t-muted">Define a new brand to be used in the car catalogue and filters.</p>
             </div>
-
-            <button type="submit" class="btn btn-primary">Save</button>
-            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
-        </form>
+            <div class="page-header-actions">
+                <a asp-action="Index" class="btn btn-outline btn-sm">Back to Brand List</a>
+            </div>
+        </div>
     </div>
-</div>
+</section>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+<section class="section section--tight">
+    <div class="container">
+        <div class="form-card form-card--narrow">
+            <form asp-action="Create" method="post" asp-antiforgery="true">
+                <div asp-validation-summary="ModelOnly"></div>
+
+                <div class="form-group">
+                    <label asp-for="Name" class="form-label">Brand Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="e.g. Volvo" />
+                    <span asp-validation-for="Name"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Brand</button>
+                    <a asp-action="Index" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

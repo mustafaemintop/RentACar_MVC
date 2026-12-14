@@ -1,123 +1,302 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var isHeroPage = ViewData["IsHeroPage"] as bool? == true;
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var isAuthenticated = User.Identity != null && User.Identity.IsAuthenticated;
+    var isAdmin = User.IsInRole("Admin");
+    var isUser = User.IsInRole("User");
+    var displayName = User.FindFirstValue("FullName");
+    if (string.IsNullOrWhiteSpace(displayName))
+    {
+        displayName = User.Identity?.Name ?? "My Account";
+    }
+    var isAdminSection = currentController is "Brands" or "FuelTypes" or "Locations"
+        || (currentController == "Rentals" && currentAction == "AdminRentals")
+        || (currentController == "Home" && currentAction == "Messages")
+        || (currentController == "Cars" && currentAction is "Create" or "Edit" or "Delete");
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - RentACar</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <title>@(ViewData["Title"] != null ? $"{ViewData["Title"]} — FOURENT" : "FOURENT")</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/RentACar.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">RentACar</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        @* Herkes *@
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Cars" asp-action="Index">All Listings</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Contact">Contact</a>
-                        </li>
+    <header class="nav-bar @(isHeroPage ? "nav-bar--overlay" : "")">
+        <input type="checkbox" id="nav-drawer-toggle" class="nav-toggle-input" aria-label="Toggle menu" />
+        <div class="nav-inner">
+            <nav class="nav-left" aria-label="Main menu">
+                <a class="nav-link @(currentController == "Cars" && currentAction == "Index" ? "nav-link--active" : "")"
+                   asp-controller="Cars" asp-action="Index">Models</a>
+                <a class="nav-link @(currentController == "Home" && currentAction == "Contact" ? "nav-link--active" : "")"
+                   asp-controller="Home" asp-action="Contact">Contact</a>
 
-                        @* Sadece User rolü *@
-                        @if (User.IsInRole("User"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Rentals" asp-action="MyRentals">My Rentals</a>
-                            </li>
-                        }
+                @if (isUser)
+                {
+                    <a class="nav-link @(currentController == "Rentals" && currentAction == "MyRentals" ? "nav-link--active" : "")"
+                       asp-controller="Rentals" asp-action="MyRentals">My Rentals</a>
+                }
 
-                        @* Sadece Admin rolü *@
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Cars" asp-action="Create">Add Listing</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Rentals" asp-action="AdminRentals">Rentals</a>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">Management</a>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" asp-controller="Brands" asp-action="Index">Brands</a></li>
-                                    <li><a class="dropdown-item" asp-controller="FuelTypes" asp-action="Index">Fuel Types</a></li>
-                                    <li><a class="dropdown-item" asp-controller="Locations" asp-action="Index">Branches</a></li>
-                                    <li><a class="dropdown-item" asp-controller="Home" asp-action="Messages">Messages</a></li>
-                                </ul>
-                            </li>
-                        }
-                    </ul>
+                @if (isAdmin)
+                {
+                    <details class="nav-dropdown">
+                        <summary class="nav-link nav-dropdown-trigger @(isAdminSection ? "nav-link--active" : "")">Management</summary>
+                        <div class="nav-dropdown-panel" role="menu">
+                            <a class="nav-dropdown-item" asp-controller="Cars" asp-action="Index">Cars</a>
+                            <a class="nav-dropdown-item" asp-controller="Cars" asp-action="Create">Add Listing</a>
+                            <div class="nav-dropdown-sep" role="separator"></div>
+                            <a class="nav-dropdown-item" asp-controller="Rentals" asp-action="AdminRentals">Rentals</a>
+                            <a class="nav-dropdown-item" asp-controller="Brands" asp-action="Index">Brands</a>
+                            <a class="nav-dropdown-item" asp-controller="FuelTypes" asp-action="Index">Fuel Types</a>
+                            <a class="nav-dropdown-item" asp-controller="Locations" asp-action="Index">Branches</a>
+                            <a class="nav-dropdown-item" asp-controller="Home" asp-action="Messages">Messages</a>
+                        </div>
+                    </details>
+                }
+            </nav>
 
-                    @* Sağ taraf: giriş yapan kullanıcı bilgisi veya giriş linki *@
-                    <ul class="navbar-nav">
-                        @if (User.Identity != null && User.Identity.IsAuthenticated)
-                        {
-                            <li class="nav-item">
-                                @* Ad soyad, girişte cookie'ye yazılan "FullName" claim'inden okunur. *@
-                                <span class="nav-link text-dark">
-                                    @User.FindFirstValue("FullName")
-                                    <span class="badge bg-secondary">@(User.IsInRole("Admin") ? "Admin" : "User")</span>
-                                </span>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Profile">My Profile</a>
-                            </li>
-                            <li class="nav-item">
-                                @* Çıkış POST ile yapılır, bu yüzden buton bir form içindedir. *@
-                                <form asp-controller="Account" asp-action="Logout" method="post">
-                                    <button type="submit" class="btn btn-link nav-link text-dark">Log Out</button>
-                                </form>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Log In</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Register</a>
-                            </li>
-                        }
-                    </ul>
+            <a class="nav-brand" asp-controller="Home" asp-action="Index" aria-label="FOURENT Home">
+                <svg class="nav-brand-mark" width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M16 4.5L27.5 16L16 27.5L4.5 16Z" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2" />
+                    <path d="M16 5.5V11.5M16 20.5V26.5M5.5 16H11.5M20.5 16H26.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" />
+                    <circle cx="16" cy="16" r="2.75" fill="#2F5A78" stroke="currentColor" stroke-width="1" />
+                </svg>
+                <span>FOURENT</span>
+            </a>
+
+            <div class="nav-right">
+                @if (isAuthenticated)
+                {
+                    <a class="nav-link nav-user-link @(currentController == "Account" && currentAction == "Profile" ? "nav-link--active" : "")"
+                       asp-controller="Account" asp-action="Profile" title="My Profile">
+                        <span class="nav-user-name">@displayName</span>
+                        <span class="nav-role-tag">@(isAdmin ? "Admin" : "User")</span>
+                    </a>
+                    <form class="nav-logout-form" asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-ghost-light">Log Out</button>
+                    </form>
+                }
+                else
+                {
+                    <a class="nav-link @(currentController == "Account" && currentAction == "Login" ? "nav-link--active" : "")"
+                       asp-controller="Account" asp-action="Login">Log In</a>
+                    <a class="btn btn-ghost-light" asp-controller="Account" asp-action="Register">Register</a>
+                }
+            </div>
+
+            <label for="nav-drawer-toggle" class="nav-toggle-btn" aria-label="Toggle menu">
+                <span class="nav-toggle-lines"><span></span></span>
+            </label>
+        </div>
+
+        <nav class="nav-drawer" aria-label="Mobile menu">
+            <div class="nav-drawer-inner">
+                <a class="nav-drawer-link" asp-controller="Home" asp-action="Index">Home</a>
+                <a class="nav-drawer-link" asp-controller="Cars" asp-action="Index">Models</a>
+                <a class="nav-drawer-link" asp-controller="Home" asp-action="Contact">Contact</a>
+
+                @if (isUser)
+                {
+                    <a class="nav-drawer-link" asp-controller="Rentals" asp-action="MyRentals">My Rentals</a>
+                }
+
+                @if (isAdmin)
+                {
+                    <span class="nav-drawer-heading">Management</span>
+                    <a class="nav-drawer-link" asp-controller="Cars" asp-action="Create">Add Listing</a>
+                    <a class="nav-drawer-link" asp-controller="Rentals" asp-action="AdminRentals">Rentals</a>
+                    <a class="nav-drawer-link" asp-controller="Brands" asp-action="Index">Brands</a>
+                    <a class="nav-drawer-link" asp-controller="FuelTypes" asp-action="Index">Fuel Types</a>
+                    <a class="nav-drawer-link" asp-controller="Locations" asp-action="Index">Branches</a>
+                    <a class="nav-drawer-link" asp-controller="Home" asp-action="Messages">Messages</a>
+                }
+
+                <div class="nav-drawer-actions">
+                    @if (isAuthenticated)
+                    {
+                        <a class="btn btn-ghost-light" asp-controller="Account" asp-action="Profile">@displayName</a>
+                        <form class="nav-logout-form" asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="btn btn-ghost-light">Log Out</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-ghost-light" asp-controller="Account" asp-action="Login">Log In</a>
+                        <a class="btn btn-ghost-light" asp-controller="Account" asp-action="Register">Register</a>
+                    }
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @* Controller'larda TempData["Success"] / TempData["Error"] ile gönderilen mesajlar burada gösterilir. *@
+
+    @if (TempData["Success"] != null || TempData["Error"] != null)
+    {
+        <div class="@(isHeroPage ? "flash-region flash-region--overlay" : "container flash-region")" role="status" aria-live="polite">
             @if (TempData["Success"] != null)
             {
-                <div class="alert alert-success">@TempData["Success"]</div>
+                <div class="alert alert--ok">@TempData["Success"]</div>
             }
             @if (TempData["Error"] != null)
             {
-                <div class="alert alert-danger">@TempData["Error"]</div>
+                <div class="alert alert--err">@TempData["Error"]</div>
             }
-            @RenderBody()
-        </main>
-    </div>
+        </div>
+    }
 
-    <footer class="border-top footer text-muted">
+    <main role="main" class="site-main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
         <div class="container">
-            &copy; 2026 - RentACar
+            <p class="footer-legal">
+                Every vehicle in the FOURENT fleet is delivered with its scheduled authorised-service maintenance and safety checks completed.
+                Fuel consumption and emission figures are based on manufacturer technical data in line with WLTP standards; they may vary depending on driving style, road and climate conditions.
+                Daily rental rates include standard comprehensive insurance and 24/7 roadside assistance.
+            </p>
+
+            <div class="footer-grid">
+                <div>
+                    <h2 class="footer-heading">Our Authorised Branches</h2>
+                    <div class="footer-map-wrap">
+                        <svg class="footer-map-svg" viewBox="0 0 640 240" role="img" aria-label="FOURENT Türkiye authorised branches map: Kadıköy Istanbul, Adapazarı Sakarya and Çankaya Ankara">
+                            <rect width="640" height="240" fill="#15171B" />
+
+                            @* Subtle cartographic grid *@
+                            <g stroke="rgba(255,255,255,0.045)" stroke-width="1">
+                                <line x1="0" y1="60" x2="640" y2="60" />
+                                <line x1="0" y1="120" x2="640" y2="120" />
+                                <line x1="0" y1="180" x2="640" y2="180" />
+                                <line x1="128" y1="0" x2="128" y2="240" />
+                                <line x1="256" y1="0" x2="256" y2="240" />
+                                <line x1="384" y1="0" x2="384" y2="240" />
+                                <line x1="512" y1="0" x2="512" y2="240" />
+                            </g>
+
+                            @* Minimalist Thrace + Anatolia silhouette *@
+                            <g fill="#23272F" stroke="rgba(255,255,255,0.16)" stroke-width="1.15" stroke-linejoin="round">
+                                @* Thrace (Trakya) *@
+                                <path d="M 88 54 L 116 46 L 146 61 L 138 72 L 106 78 L 86 70 Z" />
+                                @* Anatolia (Anadolu) *@
+                                <path d="M 104 88 L 134 84 L 154 76 L 182 74 L 222 62 L 274 52 L 328 54 L 386 64 L 444 68 L 496 60 L 538 68 L 566 86 L 574 116 L 560 148 L 534 166 L 484 168 L 440 166 L 392 174 L 368 190 L 352 174 L 316 178 L 274 188 L 226 184 L 178 188 L 134 182 L 108 164 L 102 134 L 98 106 Z" />
+                            </g>
+
+                            @* Quiet secondary reference cities for geographic context *@
+                            <g fill="rgba(255,255,255,0.28)" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="0.06em">
+                                <circle cx="118" cy="140" r="2" />
+                                <text x="125" y="143">İzmir</text>
+                                <circle cx="156" cy="98" r="2" />
+                                <text x="148" y="112">Bursa</text>
+                                <circle cx="228" cy="172" r="2" />
+                                <text x="235" y="175">Antalya</text>
+                                <circle cx="420" cy="148" r="2" />
+                                <text x="427" y="151">Gaziantep</text>
+                            </g>
+
+                            @* Subtle transit corridor connecting the 3 showrooms *@
+                            <path d="M 152 76 L 186 79 L 268 104" fill="none" stroke="rgba(126,174,209,0.45)" stroke-width="1.2" stroke-dasharray="3 4" />
+
+                            @* Kadikoy (Istanbul) marker *@
+                            <g>
+                                <circle cx="152" cy="76" r="9" fill="rgba(47,90,120,0.34)" />
+                                <circle cx="152" cy="76" r="4" fill="#5D92B8" stroke="#F4F5F7" stroke-width="1.2" />
+                                <text x="142" y="42" text-anchor="end" fill="#F4F5F7" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.04em">Kadıköy</text>
+                                <text x="142" y="54" text-anchor="end" fill="#9AA1AD" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" letter-spacing="0.08em">ISTANBUL</text>
+                                <line x1="145" y1="57" x2="150" y2="71" stroke="rgba(244,245,247,0.35)" stroke-width="0.9" />
+                            </g>
+
+                            @* Adapazari (Sakarya) marker *@
+                            <g>
+                                <circle cx="186" cy="79" r="9" fill="rgba(47,90,120,0.34)" />
+                                <circle cx="186" cy="79" r="4" fill="#5D92B8" stroke="#F4F5F7" stroke-width="1.2" />
+                                <text x="196" y="42" text-anchor="start" fill="#F4F5F7" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.04em">Adapazarı</text>
+                                <text x="196" y="54" text-anchor="start" fill="#9AA1AD" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" letter-spacing="0.08em">SAKARYA</text>
+                                <line x1="194" y1="57" x2="188" y2="74" stroke="rgba(244,245,247,0.35)" stroke-width="0.9" />
+                            </g>
+
+                            @* Cankaya (Ankara) marker *@
+                            <g>
+                                <circle cx="268" cy="104" r="9" fill="rgba(47,90,120,0.34)" />
+                                <circle cx="268" cy="104" r="4" fill="#5D92B8" stroke="#F4F5F7" stroke-width="1.2" />
+                                <text x="282" y="102" text-anchor="start" fill="#F4F5F7" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.04em">Çankaya</text>
+                                <text x="282" y="114" text-anchor="start" fill="#9AA1AD" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" letter-spacing="0.08em">ANKARA</text>
+                            </g>
+                        </svg>
+                        <div class="footer-map-bar">
+                            <span>Türkiye · 3 Authorised Delivery Branches</span>
+                            <a asp-controller="Home" asp-action="Contact">Branch Details &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-columns">
+                    <div>
+                        <h3 class="footer-subheading">Branch Network</h3>
+                        <div class="footer-branch">
+                            <span class="footer-branch-name">Adapazarı Branch</span>
+                            <span class="footer-branch-meta t-num">Sakarya · Mon – Sat · 08:30 – 19:30</span>
+                        </div>
+                        <div class="footer-branch">
+                            <span class="footer-branch-name">Kadıköy Branch</span>
+                            <span class="footer-branch-meta t-num">Istanbul · Daily · 08:00 – 21:00</span>
+                        </div>
+                        <div class="footer-branch">
+                            <span class="footer-branch-name">Çankaya Branch</span>
+                            <span class="footer-branch-meta t-num">Ankara · Mon – Sat · 08:30 – 19:30</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="footer-subheading">Explore</h3>
+                        <ul class="footer-links">
+                            <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                            <li><a asp-controller="Cars" asp-action="Index">Our Fleet</a></li>
+                            <li><a asp-controller="Home" asp-action="Contact">Contact &amp; Branches</a></li>
+                            <li><a asp-controller="Home" asp-action="Contact" asp-fragment="sss">Rental Terms &amp; FAQ</a></li>
+                            <li><a href="mailto:iletisim@fourent.com">iletisim@fourent.com</a></li>
+                            @if (isAuthenticated)
+                            {
+                                <li><a asp-controller="Account" asp-action="Profile">My Profile</a></li>
+                            }
+                            else
+                            {
+                                <li><a asp-controller="Account" asp-action="Login">Member Log In</a></li>
+                                <li><a asp-controller="Account" asp-action="Register">Register</a></li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-socials" aria-label="Social links">
+                    <a class="footer-social-link" asp-controller="Home" asp-action="Contact" aria-label="Facebook">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V22h3.3z" />
+                        </svg>
+                    </a>
+                    <a class="footer-social-link" asp-controller="Home" asp-action="Contact" aria-label="Instagram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                        </svg>
+                    </a>
+                    <a class="footer-social-link" asp-controller="Home" asp-action="Contact" aria-label="YouTube">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z" />
+                        </svg>
+                    </a>
+                </div>
+                <p class="footer-copy">&copy; 2026 FOURENT. All rights reserved.</p>
+            </div>
         </div>
     </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

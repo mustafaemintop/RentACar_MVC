@@ -3,36 +3,71 @@
     ViewData["Title"] = "Fuel Types";
 }
 
-<h2>Fuel Types</h2>
+<section class="page-header">
+    <div class="container">
+        <nav class="admin-bar" aria-label="Management panel">
+            <a asp-controller="Cars" asp-action="Index" class="admin-bar-link">Cars</a>
+            <a asp-controller="Rentals" asp-action="AdminRentals" class="admin-bar-link">Rentals</a>
+            <a asp-controller="Brands" asp-action="Index" class="admin-bar-link">Brands</a>
+            <a asp-controller="FuelTypes" asp-action="Index" class="admin-bar-link admin-bar-link--active" aria-current="page">Fuel Types</a>
+            <a asp-controller="Locations" asp-action="Index" class="admin-bar-link">Branches</a>
+            <a asp-controller="Home" asp-action="Messages" class="admin-bar-link">Messages</a>
+        </nav>
 
-<p><a asp-action="Create" class="btn btn-primary">+ New Fuel Type</a></p>
+        <div class="page-header-inner">
+            <div class="page-header-meta">
+                <p class="t-eyebrow">Management Panel</p>
+                <h1 class="t-h1">Fuel Types</h1>
+                <p class="t-muted">Manage the fuel types used in the fleet and the number of cars linked to each type.</p>
+            </div>
+            <div class="page-header-actions">
+                <a asp-action="Create" class="btn btn-primary">Add New Fuel Type</a>
+            </div>
+        </div>
+    </div>
+</section>
 
-@if (Model.Count == 0)
-{
-    <p>No fuel types yet.</p>
-}
-else
-{
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Fuel Type</th>
-                <th>Listings</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var fuelType in Model)
-            {
-                <tr>
-                    <td>@fuelType.Name</td>
-                    <td>@fuelType.Cars.Count</td>
-                    <td>
-                        <a asp-action="Edit" asp-route-id="@fuelType.Id" class="btn btn-sm btn-warning">Edit</a>
-                        <a asp-action="Delete" asp-route-id="@fuelType.Id" class="btn btn-sm btn-danger">Delete</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+<section class="section section--tight">
+    <div class="container">
+        @if (Model.Count == 0)
+        {
+            <div class="empty-state">
+                <p class="t-eyebrow">No Records</p>
+                <h2 class="t-h3">No fuel types yet</h2>
+                <p class="t-muted">Add a new fuel type to build the fleet categories.</p>
+                <a asp-action="Create" class="btn btn-primary">Add New Fuel Type</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-card">
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Fuel Type</th>
+                                <th>Listings</th>
+                                <th class="t-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var fuelType in Model)
+                            {
+                                <tr>
+                                    <td class="table-cell-primary">@fuelType.Name</td>
+                                    <td class="t-num">
+                                        <span class="badge badge--neutral t-num">@fuelType.Cars.Count cars</span>
+                                    </td>
+                                    <td class="table-actions">
+                                        <a asp-action="Edit" asp-route-id="@fuelType.Id" class="btn btn-outline btn-sm">Edit</a>
+                                        <a asp-action="Delete" asp-route-id="@fuelType.Id" class="btn btn-danger-outline btn-sm">Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+</section>

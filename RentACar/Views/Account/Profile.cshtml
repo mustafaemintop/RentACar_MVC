@@ -1,42 +1,110 @@
 @model ProfileViewModel
 @{
     ViewData["Title"] = "My Profile";
+    var fullName = User.FindFirstValue("FullName");
+    var email = User.Identity?.Name ?? "";
+    var isAdmin = User.IsInRole("Admin");
+    var isUser = User.IsInRole("User");
+    var displayName = !string.IsNullOrWhiteSpace(fullName) ? fullName : email;
 }
 
-<h2>My Profile</h2>
-
-<div class="row">
-    <div class="col-md-4">
-        @* Ad soyad Claim'den (cookie), e-posta Identity'den okunur. *@
-        <p><strong>Full Name:</strong> @User.FindFirstValue("FullName")</p>
-        <p><strong>Email:</strong> @User.Identity!.Name</p>
-
-        <form asp-action="Profile" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <div class="mb-3">
-                <label class="form-label">Phone (optional)</label>
-                <input asp-for="Phone" class="form-control" placeholder="05xxxxxxxxx" />
-                <span asp-validation-for="Phone" class="text-danger"></span>
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-inner">
+            <div>
+                <span class="t-eyebrow">MY ACCOUNT</span>
+                <h1 class="t-h1">My Profile</h1>
+                <p class="t-muted">Keep your contact and driver details up to date for a smoother booking experience.</p>
             </div>
-
-            <div class="mb-3">
-                <label class="form-label">City (optional)</label>
-                <input asp-for="City" class="form-control" />
-                <span asp-validation-for="City" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Driving License Year (optional)</label>
-                <input asp-for="LicenseYear" class="form-control" />
-                <span asp-validation-for="LicenseYear" class="text-danger"></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Save</button>
-        </form>
+        </div>
     </div>
-</div>
+</section>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+<section class="section section--tight">
+    <div class="container">
+        <nav class="subnav-tabs" aria-label="Account sections">
+            <a asp-controller="Account" asp-action="Profile" class="subnav-tab subnav-tab--active">My Profile</a>
+            @if (isUser)
+            {
+                <a asp-controller="Rentals" asp-action="MyRentals" class="subnav-tab">My Rentals</a>
+            }
+        </nav>
+
+        <div class="layout-profile">
+            <aside class="profile-dossier card">
+                <div class="card-body">
+                    <div class="profile-dossier-head">
+                        <span class="t-eyebrow">MEMBER CARD</span>
+                        <h2 class="t-h3">@displayName</h2>
+                        <p class="t-muted t-small">@email</p>
+                        <div class="profile-dossier-role">
+                            @if (isAdmin)
+                            {
+                                <span class="badge badge--info">Admin</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge--neutral">User</span>
+                            }
+                        </div>
+                    </div>
+
+                    <dl class="detail-dl">
+                        <div>
+                            <dt>Phone</dt>
+                            <dd class="t-num">@(string.IsNullOrWhiteSpace(Model.Phone) ? "Not specified" : Model.Phone)</dd>
+                        </div>
+                        <div>
+                            <dt>City</dt>
+                            <dd>@(string.IsNullOrWhiteSpace(Model.City) ? "Not specified" : Model.City)</dd>
+                        </div>
+                        <div>
+                            <dt>License Year</dt>
+                            <dd class="t-num">@(Model.LicenseYear.HasValue ? Model.LicenseYear.Value.ToString() : "Not specified")</dd>
+                        </div>
+                    </dl>
+                </div>
+            </aside>
+
+            <div class="form-card">
+                <div class="form-card-header">
+                    <span class="t-eyebrow">PERSONAL DETAILS</span>
+                    <h2 class="t-h2">Update Profile Details</h2>
+                    <p class="t-muted t-small">The fields below are optional; you can update them at any time.</p>
+                </div>
+
+                <form asp-action="Profile" method="post" asp-antiforgery="false">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly"></div>
+
+                    <div class="form-grid">
+                        <div class="form-group form-group--full">
+                            <label asp-for="Phone" class="form-label">Phone Number</label>
+                            <input asp-for="Phone" type="tel" inputmode="numeric" maxlength="11" class="form-control t-num" placeholder="05XXXXXXXXX" />
+                            <p class="form-hint">Optional — enter an 11-digit phone number starting with zero (e.g. 05321234567).</p>
+                            <span asp-validation-for="Phone"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="City" class="form-label">City</label>
+                            <input asp-for="City" class="form-control" placeholder="e.g. Istanbul" />
+                            <p class="form-hint">Optional — the city you live in.</p>
+                            <span asp-validation-for="City"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="LicenseYear" class="form-label">Driving License Year</label>
+                            <input asp-for="LicenseYear" type="number" min="1950" max="2026" class="form-control t-num" placeholder="e.g. 2019" />
+                            <p class="form-hint">Optional — a year between 1950 and 2026.</p>
+                            <span asp-validation-for="LicenseYear"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Details</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

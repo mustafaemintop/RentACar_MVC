@@ -3,37 +3,158 @@
     ViewData["Title"] = "Contact";
 }
 
-<h2>Contact</h2>
-<p class="text-muted">Send us your questions and suggestions.</p>
-
-<div class="row">
-    <div class="col-md-6">
-        <form asp-action="Contact" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <div class="mb-3">
-                <label class="form-label">Full Name</label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-inner">
+            <div>
+                <span class="t-eyebrow">FOURENT CONTACT &amp; BRANCHES</span>
+                <h1 class="t-h1">How Can We Help You?</h1>
+                <p class="t-lead t-muted">Get in touch with the FOURENT team directly about bookings, fleet information and pick-up details.</p>
             </div>
-
-            <div class="mb-3">
-                <label class="form-label">Email</label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Message</label>
-                <textarea asp-for="Message" class="form-control" rows="5"></textarea>
-                <span asp-validation-for="Message" class="text-danger"></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Send</button>
-        </form>
+        </div>
     </div>
-</div>
+</section>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+<section class="section section--tight">
+    <div class="container">
+        <div class="layout-contact">
+            <div class="contact-aside">
+                <div class="contact-intro">
+                    <span class="t-eyebrow">FOURENT CUSTOMER SUPPORT</span>
+                    <h2 class="t-h2">Our Authorised Branches</h2>
+                    <p class="t-muted">At our pick-up points in three cities you can inspect, collect and return your car calmly and quickly. For direct email: <a href="mailto:iletisim@fourent.com" class="t-link">iletisim@fourent.com</a></p>
+                </div>
+
+                <div class="location-grid">
+                    <article class="card location-card">
+                        <div class="card-body">
+                            <span class="t-eyebrow">SAKARYA</span>
+                            <h3 class="t-h3">Adapazarı Branch</h3>
+                            <dl class="detail-dl">
+                                <dt>Address</dt>
+                                <dd>Cumhuriyet Mah. Çark Cad. No: 42, Adapazarı / Sakarya</dd>
+                                <dt>Opening Hours</dt>
+                                <dd class="t-num">Mon – Sat · 08:30 – 19:30</dd>
+                                <dt>Phone</dt>
+                                <dd class="t-num">+90 (264) 400 04 54</dd>
+                            </dl>
+                        </div>
+                    </article>
+
+                    <article class="card location-card">
+                        <div class="card-body">
+                            <span class="t-eyebrow">ISTANBUL</span>
+                            <h3 class="t-h3">Kadıköy Branch</h3>
+                            <dl class="detail-dl">
+                                <dt>Address</dt>
+                                <dd>Caferağa Mah. Moda Cad. No: 118, Kadıköy / İstanbul</dd>
+                                <dt>Opening Hours</dt>
+                                <dd class="t-num">Daily · 08:00 – 21:00</dd>
+                                <dt>Phone</dt>
+                                <dd class="t-num">+90 (216) 400 04 34</dd>
+                            </dl>
+                        </div>
+                    </article>
+
+                    <article class="card location-card">
+                        <div class="card-body">
+                            <span class="t-eyebrow">ANKARA</span>
+                            <h3 class="t-h3">Çankaya Branch</h3>
+                            <dl class="detail-dl">
+                                <dt>Address</dt>
+                                <dd>Kavaklıdere Mah. Tunalı Hilmi Cad. No: 76, Çankaya / Ankara</dd>
+                                <dt>Opening Hours</dt>
+                                <dd class="t-num">Mon – Sat · 08:30 – 19:30</dd>
+                                <dt>Phone</dt>
+                                <dd class="t-num">+90 (312) 400 04 06</dd>
+                            </dl>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="form-card-header">
+                    <span class="t-eyebrow">MESSAGE FORM</span>
+                    <h2 class="t-h2">Write to Us</h2>
+                    <p class="t-small t-muted">All messages are answered by FOURENT customer advisors within one business day.</p>
+                </div>
+
+                <form asp-controller="Home" asp-action="Contact" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly"></div>
+
+                    <div class="form-group">
+                        <label asp-for="Name" class="form-label">Full Name</label>
+                        <input asp-for="Name" class="form-control" placeholder="Your first and last name" autocomplete="name" />
+                        <span asp-validation-for="Name"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Email" class="form-label">Email Address</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="example@email.com" autocomplete="email" />
+                        <span asp-validation-for="Email"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Message" class="form-label">Your Message</label>
+                        <textarea asp-for="Message" class="form-textarea" rows="6" placeholder="Write your question, planned dates or request..."></textarea>
+                        <span asp-validation-for="Message"></span>
+                        <span class="form-hint">At least 10, at most 1000 characters.</span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-accent btn-lg">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="sss" class="section section--surface faq-section" aria-labelledby="faq-heading">
+    <div class="container container--narrow">
+        <div class="section-header">
+            <span class="t-eyebrow">INFORMATION</span>
+            <h2 id="faq-heading" class="t-h2">Rental Terms &amp; Frequently Asked Questions</h2>
+            <p class="t-lead t-muted">The key standards to know before and during your rental with FOURENT.</p>
+        </div>
+
+        <div class="faq-list">
+            <details class="faq-item" open>
+                <summary>Licence &amp; Age Requirements</summary>
+                <div class="faq-answer">
+                    <p>To rent a FOURENT car you must be at least 21 years old and have held a valid class B driving licence for at least 2 years. Showing a valid ID and driving licence at pick-up is all you need.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Insurance &amp; Coverage</summary>
+                <div class="faq-answer">
+                    <p>Every car in our fleet is covered by full comprehensive insurance and 24/7 roadside assistance for the whole rental period. Standard coverage is included in the daily rate; there are no surprise insurance charges.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Fuel Policy</summary>
+                <div class="faq-answer">
+                    <p>Cars are returned with the same fuel level as at pick-up. Thanks to our transparent fuel policy, you only pay for the fuel you use on your journey.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Cancellation &amp; Changes</summary>
+                <div class="faq-answer">
+                    <p>If your plans change, contact our branch at least 24 hours before pick-up or email <a href="mailto:iletisim@fourent.com" class="t-link">iletisim@fourent.com</a> to easily update your rental period and branch choice.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Branch Pick-up &amp; Return</summary>
+                <div class="faq-answer">
+                    <p>At our Adapazarı, Kadıköy and Çankaya branches, cars are handed over with authorised-service checks and interior and exterior cleaning completed. Returns are finished within a few minutes together with the branch inspection.</p>
+                </div>
+            </details>
+        </div>
+    </div>
+</section>

@@ -2,6 +2,18 @@
     ViewData["Title"] = "Access Denied";
 }
 
-<h2 class="text-danger">Access Denied</h2>
-<p>You do not have permission to access this page.</p>
-<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Back to Home</a>
+<section class="section">
+    <div class="container container--narrow">
+        <div class="empty-state">
+            <span class="t-eyebrow">UNAUTHORISED ACCESS · 403</span>
+            <h1 class="t-h1">You Do Not Have Permission to Access This Page</h1>
+            <p class="t-muted">
+                The area you are trying to view is only available to authorised accounts. You can return to the home page or keep browsing our current fleet.
+            </p>
+            <div class="cluster cluster--center">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Back to Home</a>
+                <a asp-controller="Cars" asp-action="Index" class="btn btn-outline">Explore Models</a>
+            </div>
+        </div>
+    </div>
+</section>
