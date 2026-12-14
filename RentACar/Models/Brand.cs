@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RentACar.Models;
 
-// Araç markası (Renault, Toyota...) Bir markanın birden çok ilanı olabilir (1-N)
+// Araç markası (Renault Toyota vs) bir markanın birden çok ilanı olabilir 1-N
 public class Brand
 {
     public int Id { get; set; }

@@ -3,7 +3,7 @@ using RentACar.Models;
 
 namespace RentACar.Data;
 
-// 2. VERİTABANI (CarRental.db): İlan, marka, yakıt türü, şube, kiralama ve yorum tabloları
+// 2.veritabanı CarRental.db ilan marka yakıt türü şube kiralama ve yorum tabloları
 public class CarRentalDbContext : DbContext
 {
     public CarRentalDbContext(DbContextOptions<CarRentalDbContext> options) : base(options) { }
@@ -19,9 +19,8 @@ public class CarRentalDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // --- İlişkiler ve silme davranışları (Fluent API) ---
-
-        // Araç silinince yorumları da otomatik silinir
+        // İlişkiler ve silme davranışları (Fluent API)
+        // araç silinince yorumları da otomatik silinir
         modelBuilder.Entity<Comment>()
             .HasOne(c => c.Car).WithMany(car => car.Comments)
             .HasForeignKey(c => c.CarId)
@@ -51,12 +50,11 @@ public class CarRentalDbContext : DbContext
             .HasForeignKey(c => c.FuelTypeId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // Aynı isimde iki marka , yakıt türü olamaz
+        // aynı isimde iki marka ya da iki yakıt türü olamaz
         modelBuilder.Entity<Brand>().HasIndex(b => b.Name).IsUnique();
         modelBuilder.Entity<FuelType>().HasIndex(f => f.Name).IsUnique();
 
-        // --- Başlangıç verileri (Seed Data) ---
-
+        // Başlangıç verileri (seed data)
         modelBuilder.Entity<Brand>().HasData(
             new Brand { Id = 1, Name = "Renault" },
             new Brand { Id = 2, Name = "Fiat" },
@@ -82,8 +80,8 @@ public class CarRentalDbContext : DbContext
             new Location { Id = 3, Name = "Çankaya Branch", City = "Ankara" }
         );
 
-        // 12 araç: 10'arlı sayfalamada 2. sayfa görünsün diye
-        // Id 10'un stoğu 0 (Stokta Yok testi) bazılarının motor gücü boş (Belirtilmedi testi)
+        // 12 araç var 10arlı sayfalamada 2.sayfa görünsün diye
+        // Id 10un stoğu 0 (Stokta Yok testi) bazılarının motor gücü boş (Belirtilmedi testi)
         modelBuilder.Entity<Car>().HasData(
             new Car { Id = 1, BrandId = 1, ModelName = "Clio", Year = 2021, Mileage = 38200, DailyPrice = 1250, FuelTypeId = 1, EnginePower = "1.0 TCe 100 HP", StockCount = 4 },
             new Car { Id = 2, BrandId = 2, ModelName = "Egea", Year = 2022, Mileage = 21700, DailyPrice = 1400, FuelTypeId = 2, EnginePower = "1.6 MultiJet 130 HP", StockCount = 3 },

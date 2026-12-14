@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RentACar.ViewModels;
 
-// Kayıt formunun modeli (View ile Controller arasındaki aracı sınıf)
+// Kayıt formu için viewmodel
 public class RegisterViewModel
 {
     [Required(ErrorMessage = "Full name is required.")]

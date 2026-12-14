@@ -7,11 +7,11 @@ using RentACar.Models;
 
 namespace RentACar.Controllers;
 
-// Ana sayfa iletişim formu ve (admin için) iletişim mesajları
+// Ana sayfa iletişim formu ve admin için gelen mesajlar
 public class HomeController : Controller
 {
-    private readonly CarRentalDbContext _carContext;   // araç verisi (CarRental.db)
-    private readonly ApplicationDbContext _context;    // iletişim mesajları (CustomerAuth.db)
+    private readonly CarRentalDbContext _carContext; // araç verisi CarRental.db
+    private readonly ApplicationDbContext _context; //iletişim mesajları CustomerAuth.db de
 
     public HomeController(CarRentalDbContext carContext, ApplicationDbContext context)
     {
@@ -21,7 +21,7 @@ public class HomeController : Controller
 
     // GET: /
     // Stoğu 0 olmayan araçlardan stoğu en az olan 3 tanesi gösterilir
-    // Sıra: filtrele (Where) -> sırala (OrderBy) -> ilk 3ü al (Take)
+    // önce Where ile filtre sonra OrderBy en son Take ile ilk 3ü al
     public async Task<IActionResult> Index()
     {
         var cars = await _carContext.Cars
@@ -36,14 +36,13 @@ public class HomeController : Controller
         return View(cars);
     }
 
-    // GET: /Home/Contact
     public IActionResult Contact()
     {
         return View();
     }
 
     // POST: /Home/Contact
-    // Herkes (giriş yapmadan da) mesaj gönderebilir
+    // giriş yapmayan da mesaj gönderebilir
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Contact(ContactMessage contactMessage)
@@ -62,7 +61,7 @@ public class HomeController : Controller
     }
 
     // GET: /Home/Messages
-    // Sadece Admin gelen mesajlar yeniden eskiye listelenir
+    // gelen mesajlar yeniden eskiye listelenir
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Messages()
     {
@@ -74,7 +73,6 @@ public class HomeController : Controller
     }
 
     // POST: /Home/DeleteMessage/5
-    // Sadece Admin mesajı siler
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]

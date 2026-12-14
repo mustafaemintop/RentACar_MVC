@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RentACar.Models;
 
-// Yakıt türü (Benzin, Dizel...) Bir yakıt türünün birden çok ilanı olabilir (1-N)
+// Yakıt türü (benzin dizel vs) bir yakıt türünün birden çok ilanı olabilir 1-N
 public class FuelType
 {
     public int Id { get; set; }

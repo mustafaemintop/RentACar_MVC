@@ -5,11 +5,11 @@ using RentACar.Models;
 
 namespace RentACar.Data;
 
-// Uygulama her açıldığında çalışır (eksik olanları ekler, var olanlara dokunmaz):
-// 1) "Admin" ve "User" rollerini oluşturur
-// 2) Test için bir Admin ve bir User hesabı oluşturur (ad soyad Claim olarak saklanır)
-// 3) Görseli boş olan araçlara modeline uygun fotoğrafı atar (wwwroot/images)
-// Not: Tabloların önceden oluşturulmuş olması gerekir
+// Uygulama her açıldığında çalışır eksik olanları ekler var olanlara dokunmaz
+// 1) Admin ve User rollerini oluşturur
+// 2) test için bir admin bir de user hesabı açar (ad soyad claim olarak saklanır)
+// 3) görseli boş olan araçlara modeline uygun fotoyu atar (wwwroot/images)
+// not tabloların önceden oluşturulmuş olması lazım
 //   dotnet ef database update -c ApplicationDbContext
 //   dotnet ef database update -c CarRentalDbContext
 public static class DbSeeder
@@ -83,8 +83,8 @@ public static class DbSeeder
         await carDb.SaveChangesAsync();
     }
 
-    // ImageUrl alanı boş olan araçlara model adına göre wwwroot/images altındaki fotoğraf atanır
-    // Admin tarafından girilmiş bir görsel varsa ona dokunulmaz
+    // ImageUrl boşsa model adına göre wwwroot/images altındaki foto atanır
+    // admin kendisi görsel girdiyse ona dokunulmaz
     private static async Task BackfillCarImagesAsync(CarRentalDbContext carDb)
     {
         var imageMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -121,7 +121,7 @@ public static class DbSeeder
         }
     }
 
-    // Kullanıcı yoksa oluşturur rolünü atar ve ad soyadını "FullName" claimi olarak ekler
+    // Kullanıcı yoksa oluşturur rolünü atar ve ad soyadını FullName claimi olarak ekler
     // UserName = Email yapılır,böylece User.Identity.Name her zaman epostayı verir
     // Claimler girişte cookieye yazılır ekranda User.FindFirstValue("FullName") ile okunur
     private static async Task CreateUserAsync(UserManager<IdentityUser> userManager,

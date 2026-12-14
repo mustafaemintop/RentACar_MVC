@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RentACar.ViewModels;
 
-// Giriş formunun modeli (View ile Controller arasındaki aracı sınıf)
+// Giriş formunun modeli view ile controller arasında aracı sınıf
 public class LoginViewModel
 {
     [Required(ErrorMessage = "Email is required.")]

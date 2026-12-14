@@ -6,7 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
-// İki ayrı veritabanı kullanıcılar (Identity) ve iş verisi (araç, kiralama, yorum...)
+// İki ayrı veritabanı var kullanıcılar (Identity) ve iş verisi (araç kiralama yorum vs)
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("IdentityConnection")));
 builder.Services.AddDbContext<CarRentalDbContext>(options =>
@@ -35,8 +35,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
-app.UseAuthentication(); // Önce kimlik doğrulama (bu kişi kim)
-app.UseAuthorization();  // Sonra yetkilendirme (bu kişi ne yapabilir)
+app.UseAuthentication(); // önce kimlik doğrulama yani bu kişi kim
+app.UseAuthorization(); //sonra yetkilendirme ne yapabilir
 
 app.MapStaticAssets();
 
