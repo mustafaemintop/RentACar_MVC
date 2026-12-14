@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using RentACar.Models;
 
 namespace RentACar.Data;
 
@@ -32,6 +33,54 @@ public static class DbSeeder
 
         var carDb = scope.ServiceProvider.GetRequiredService<CarRentalDbContext>();
         await BackfillCarImagesAsync(carDb);
+        await SeedCommentsAsync(carDb, userManager);
+    }
+
+    // Hiç yorum yoksa örnek yorumlar ekler. UserId ancak hesaplar oluştuktan sonra bilindiği için
+    // HasData yerine burada eklenir
+    private static async Task SeedCommentsAsync(CarRentalDbContext carDb, UserManager<IdentityUser> userManager)
+    {
+        if (await carDb.Comments.AnyAsync())
+        {
+            return;
+        }
+
+        var user = await userManager.FindByNameAsync("user@rentacar.com");
+        var admin = await userManager.FindByNameAsync("admin@rentacar.com");
+        if (user == null || admin == null)
+        {
+            return;
+        }
+
+        var samples = new (string Model, IdentityUser Author, int DaysAgo, string Content)[]
+        {
+            ("Clio", user, 9, "Very economical in city traffic and easy to park."),
+            ("Clio", admin, 8, "Thank you for your feedback. We are glad you enjoyed the car."),
+            ("Egea", user, 7, "Spacious trunk, perfect for a weekend trip."),
+            ("Corolla", user, 5, "The hybrid engine is quiet and fuel consumption is low."),
+            ("Passat", user, 4, "Comfortable on long drives. The pick-up process was quick."),
+            ("Civic", user, 2, "Clean car and fun to drive. I would rent it again.")
+        };
+
+        foreach (var sample in samples)
+        {
+            var car = await carDb.Cars.FirstOrDefaultAsync(c => c.ModelName == sample.Model);
+            if (car == null)
+            {
+                continue;
+            }
+
+            carDb.Comments.Add(new Comment
+            {
+                CarId = car.Id,
+                UserId = sample.Author.Id,
+                UserEmail = sample.Author.Email!,
+                Content = sample.Content,
+                CreatedAt = DateTime.Now.AddDays(-sample.DaysAgo)
+            });
+        }
+
+        await carDb.SaveChangesAsync();
     }
 
     // ImageUrl alanı boş olan araçlara model adına göre wwwroot/images altındaki fotoğraf atanır
